@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Pilates base</title>
+<meta name="claude:search" content="Corso base di Pilates in quattro settimane per principianti adulti con mal di schiena, con esercizi adattati per proteggere la colonna, pensato per iPad. Si sceglie la settimana, si avvia una sessione guidata con timer, voce, comandi vocali e istruzioni passo passo, e si consultano le schede dei singoli esercizi con varianti più facili o più impegnative. Una ginnasta illustrata, con lunghi capelli scuri mossi e body corallo, mostra il movimento a ritmo di respiro. Ha un registro delle sessioni svolte e consigli di sicurezza. Design moderno e colorato: corallo, turchese e giallo, schede arrotondate, un colore per ogni posizione del corpo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: allegro e chiaro, come un buon istruttore che incoraggia
+   IDEA: uno studio luminoso: tappetini colorati, una scheda per ogni esercizio
+   PICTURE: la ginnasta animata in una grande scheda colorata, con timer ad anello
+   COLOUR and TYPE: corallo (esercizio), turchese (preparazione), giallo (riposo); un colore per posizione; Plus Jakarta Sans
+   LAYOUT: copertina con avvio, sessione, schede, progressi, sicurezza; lettore a tutto schermo */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--soft:light-dark(#fff4ee,#171a21);--card:light-dark(#ffffff,#171b23);--ink:light-dark(#1a1d29,#f2f3f7);--mut:light-dark(#5b6072,#a3a9b8);--line:light-dark(#ece6f0,#262b36);
+--coral:#ff5a4e;--teal:#10b3a3;--sun:#ffb01f;--blue:#3b7bff;--pink:#ff4f8b;--violet:#7a5cff;--sh:0 10px 30px light-dark(rgba(40,20,60,.08),rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;font-weight:800}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:19px}
+.lead{color:var(--mut);margin:10px 0 0;max-width:64ch}
+button{font:inherit;cursor:pointer;min-height:48px;border-radius:999px;border:0;padding:0 22px;font-weight:700;transition:transform .15s,background .2s}
+button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fig svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(135deg,light-dark(#fff1e9,#1b1418),light-dark(#ffe9f0,#191424) 60%,light-dark(#e7fbf8,#10201f));}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.top h1{font-size:clamp(44px,7vw,68px);letter-spacing:-.02em}
+.top h1 em{font-style:normal;color:var(--coral)}
+.weeks{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:24px;background:var(--card);padding:5px;border-radius:30px;box-shadow:var(--sh)}
+.weeks .wn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:13px;margin-right:7px}
+.weeks button[aria-pressed=true] .wn{background:var(--coral);color:#fff}
+.weeks button{background:none;color:var(--mut);min-height:46px;padding:0 16px 0 8px;font-size:16px;text-align:left;display:flex;align-items:center}
+.weeks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.go{display:flex;align-items:center;gap:12px;background:var(--coral);color:#fff;font-size:21px;min-height:64px;margin-top:22px;padding:0 32px;box-shadow:0 12px 28px rgba(255,90,78,.35)}
+.go svg{width:22px;height:22px}
+.heroart{position:relative;border-radius:36px;background:linear-gradient(160deg,#16c2b0,#0e8f86);padding:22px 18px 18px;box-shadow:var(--sh);overflow:hidden}
+.heroart::before{content:"";position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:#ffd46b;right:-12%;top:-22%;opacity:.9}
+.heroart .fig{position:relative;color:#fff}
+.heroart .cap{position:relative;color:#fff;font-weight:700;margin:6px 6px 0;font-size:15px;opacity:.95}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(24px,4vw,40px)}
+.stat{border-radius:24px;padding:18px 20px;color:#fff}
+.stat:nth-child(1){background:var(--coral)}.stat:nth-child(2){background:var(--blue)}.stat:nth-child(3){background:var(--sun);color:#3a2600}
+.stat b{display:block;font-size:clamp(32px,4.5vw,44px);line-height:1}
+.stat span{font-size:15px;font-weight:600;opacity:.92}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top" data-view="oggi"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Pilates <em>base</em></h1>
+      <p class="lead">Quattro settimane, tre sessioni a settimana. Movimenti lenti e controllati per chi ha mal di schiena: niente schiena arrotondata sotto carico e niente torsioni forzate, come indicano le linee guida per proteggere la colonna.</p>
+      <div class="weeks" id="weeks"></div>
+      <p class="lead" id="wkHero" style="font-size:15px;margin-top:14px"></p>
+      <button class="go" id="start"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Inizia la sessione</button>
+    </div>
+    <div class="heroart"><div id="heroFig"></div><p class="cap" id="heroCap"></p></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sN">0</b><span>sessioni fatte</span></div>
+    <div class="stat"><b id="sMin">0</b><span>minuti di sessione</span></div>
+    <div class="stat"><b id="sEx">0</b><span>esercizi in programma</span></div>
+  </div>
+</div></header>
+
+<style>
+.list{display:grid;gap:8px;margin-top:20px;padding:0;list-style:none;counter-reset:n}
+.row{--c:var(--teal);display:grid;grid-template-columns:40px 96px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 16px 8px 12px;box-shadow:var(--sh)}
+.row::before{counter-increment:n;content:counter(n);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-weight:800}
+.row .fig{background:color-mix(in srgb,var(--c) 16%,var(--card));border-radius:16px;color:var(--c)}
+.row h3{font-size:19px}.row p{margin:3px 0 0;color:var(--mut);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:color-mix(in srgb,var(--c) 16%,transparent);color:light-dark(color-mix(in srgb,var(--c) 75%,#000),color-mix(in srgb,var(--c) 70%,#fff));margin:0 6px 4px 0}
+.dose{font-weight:800;white-space:nowrap;font-size:16px;background:var(--soft);border-radius:999px;padding:8px 14px}
+.new{background:var(--coral);color:#fff}
+.row button{background:none;color:var(--blue);padding:0 4px;min-height:34px;font-size:15px}
+@media(max-width:700px){.row{grid-template-columns:40px 84px minmax(0,1fr)}.row .dose{grid-column:3;justify-self:start}}
+</style>
+<section class="band" data-view="oggi"><div class="wrap">
+  <h2 id="sessTitle">La sessione di oggi</h2>
+  <p class="lead" id="wkFocus" style="color:var(--ink);font-weight:600"></p>
+  <p class="lead">L'ordine segue la posizione del corpo: in piedi, poi a terra sulla schiena, sul fianco, carponi, a pancia in giù e infine seduti. Così ti alzi e ti abbassi una volta sola.</p>
+  <ol class="list" id="list"></ol>
+</div></section>
+
+<style>
+.player{--ph:var(--teal);position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column;gap:12px;padding:max(16px,env(safe-area-inset-top)) max(4vw,16px) max(16px,env(safe-area-inset-bottom))}
+.player[data-ph=go]{--ph:var(--coral)}.player[data-ph=riposo]{--ph:var(--sun)}
+.player.on{display:flex}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pbar button{background:var(--soft);color:var(--ink);display:inline-flex;align-items:center;gap:8px;padding:0 18px}
+.pbar button svg{width:20px;height:20px;flex:none}
+#pClose{width:52px;padding:0;justify-content:center}
+.pmid{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.tools2{display:flex;gap:8px;flex-wrap:wrap}
+#pMic[aria-pressed=true]{background:var(--coral);color:#fff}
+#pVoice[aria-pressed=false]{opacity:.6}
+.dots{display:flex;gap:6px}
+.dots i{flex:1;height:8px;border-radius:8px;background:var(--line)}
+.dots i.d{background:color-mix(in srgb,var(--ph) 45%,var(--line))}.dots i.c{background:var(--ph)}
+.heard{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--mut);min-height:22px}
+.heard b{color:var(--ink)}.heard .hit{color:var(--coral);font-weight:800}
+.pmain{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;overflow:auto}
+.vis{border-radius:36px;background:linear-gradient(160deg,color-mix(in srgb,var(--ph) 22%,var(--card)),color-mix(in srgb,var(--ph) 8%,var(--card)));padding:clamp(10px,2vw,24px);transition:background .5s}
+.pfig{position:relative;aspect-ratio:1;max-height:60vh;margin:auto;width:100%;max-width:480px}
+.pfig svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pfig .pose{position:absolute;left:5%;right:5%;top:13%;height:52%;display:grid;place-items:center;color:var(--ink)}
+.pfig .pose svg{width:100%;height:auto}
+.time{position:absolute;left:0;right:0;bottom:15%;text-align:center;font-size:clamp(40px,6.5vw,64px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ptext .k{display:inline-block;background:var(--ph);color:light-dark(#fff,#111);font-weight:800;font-size:15px;border-radius:999px;padding:5px 14px}
+.player[data-ph=riposo] .ptext .k{color:#3a2600}
+.ptext h2{font-size:clamp(30px,4vw,44px);margin:10px 0 8px;letter-spacing:-.02em}
+.ptext .d{display:inline-block;font-size:18px;font-weight:800;margin:0 0 14px;background:var(--soft);border-radius:999px;padding:6px 14px}
+.ptext ol{margin:0;padding:0;list-style:none;display:grid;gap:4px;counter-reset:s;font-size:17.5px}
+.ptext li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;padding:7px 12px;border-radius:18px;transition:background .3s}
+.ptext li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);font-weight:800;font-size:16px}
+.ptext li.now{background:color-mix(in srgb,var(--ph) 16%,transparent)}
+.ptext li.now::before{background:var(--ph);color:#fff}
+.ptext .br{background:var(--soft);border-radius:20px;padding:12px 16px;margin-top:10px;font-size:17px;border:2px solid transparent}
+.ptext .br b{color:var(--blue)}.ptext .br.now{border-color:var(--ph)}
+.ctrl{display:flex;gap:16px;justify-content:center;align-items:center}
+.ctrl button{display:inline-flex;align-items:center;gap:10px;min-height:60px;font-size:18px;background:var(--soft);color:var(--ink);padding:0 24px}
+.ctrl button svg{width:22px;height:22px}
+.ctrl .play{background:var(--ph);color:#fff;min-height:72px;min-width:200px;font-size:21px;justify-content:center;box-shadow:0 12px 28px color-mix(in srgb,var(--ph) 40%,transparent)}
+.player[data-ph=riposo] .ctrl .play{color:#3a2600}
+@media(max-width:760px),(orientation:portrait) and (max-width:900px){.pmain{grid-template-columns:minmax(0,1fr)}.pfig{max-height:36vh;max-width:340px}}
+@media(max-width:560px){.tools2 button span{display:none}.ctrl button span{display:none}.ctrl .play span{display:inline}}
+</style>
+<div class="player" id="player" role="dialog" aria-label="Sessione guidata">
+  <div class="pbar">
+    <button id="pClose" aria-label="Esci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="pmid" id="pCount"></div>
+    <div class="tools2">
+      <button id="pMic" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Comandi vocali</span></button>
+      <button id="pAgain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span>Rileggi</span></button>
+      <button id="pVoice" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10H4zM16.5 8.5a5 5 0 0 1 0 7"/></svg><span>Voce sì</span></button>
+    </div>
+  </div>
+  <div class="dots" id="pProg"></div>
+  <div class="heard"><span id="pHeard"></span><span id="pHelp" hidden>Di': <b>stop</b> · <b>vai</b> · <b>avanti</b> · <b>indietro</b> · <b>ripeti</b> · <b>silenzio</b> · <b>voce</b> · <b>esci</b></span></div>
+  <div class="pmain">
+    <div class="vis"><div class="pfig">
+      <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="color-mix(in srgb,var(--ph) 22%,transparent)" stroke-width="3.5"/><circle id="ring" cx="50" cy="50" r="46" fill="none" stroke="var(--ph)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0"/></svg>
+      <div class="pose" id="pPose"></div>
+      <div class="time" id="pTime">0:00</div>
+    </div></div>
+    <div class="ptext" id="pText"></div>
+  </div>
+  <div class="ctrl">
+    <button id="pPrev"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5.5v13a1 1 0 0 1-1.5.85L9 13.2a1.4 1.4 0 0 1 0-2.4l9.5-6.15A1 1 0 0 1 20 5.5z"/></svg><span>Indietro</span></button>
+    <button class="play" id="pPlay">Pausa</button>
+    <button id="pNext"><span>Avanti</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5.5v13a1 1 0 0 0 1.5.85L15 13.2a1.4 1.4 0 0 0 0-2.4L5.5 4.65A1 1 0 0 0 4 5.5z"/></svg></button>
+  </div>
+</div>
+
+<style>
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin-top:24px}
+.ex{--c:var(--teal);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:14px 18px 18px;scroll-margin-top:20px;box-shadow:var(--sh)}
+.ex .fig{background:color-mix(in srgb,var(--c) 16%,var(--card));border-radius:20px;margin:0 -4px 14px}
+.ex ol{padding-left:1.3em;margin:10px 0}.ex li{margin:5px 0}.ex li::marker{color:var(--c);font-weight:800}
+.ex dl{margin:12px 0 0;font-size:15px;display:grid;gap:8px}.ex dl div{background:var(--soft);border-radius:14px;padding:8px 12px}.ex dt{font-weight:800}.ex dd{margin:0;color:var(--mut)}
+.ex .meta{color:var(--mut);font-size:14px;margin-top:6px}
+.ex details{margin-top:10px}.ex summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--soft);font-weight:700;font-size:15px}
+.ex summary::-webkit-details-marker{display:none}.ex summary::after{content:'+';font-size:20px;line-height:1;color:var(--c)}.ex details[open] summary::after{content:'−'}
+.lib{align-items:start}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.filt button{background:var(--soft);color:var(--ink);min-height:44px;font-size:15px}.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<section class="band" data-view="esercizi"><div class="wrap">
+  <h2>Schede degli esercizi</h2>
+  <p class="lead">Ogni scheda dice come si fa, come respirare, l'errore più comune e come renderlo più facile o più impegnativo. Il colore indica la posizione del corpo.</p>
+  <div class="filt" id="filt"></div>
+  <div class="lib" id="lib"></div>
+</div></section>
+
+<style>
+.log{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:24px;max-width:680px}
+.log div{aspect-ratio:1;border-radius:20px;border:2px dashed var(--line);display:grid;place-items:center;font-size:13px;text-align:center;color:var(--mut);padding:4px;font-weight:700}
+.log div.ok{border:0;color:#fff;background:var(--coral)}
+.log div.ok:nth-child(3n+2){background:var(--teal)}.log div.ok:nth-child(3n){background:var(--blue)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.tools button{background:var(--soft);color:var(--ink)}.tools #mark{background:var(--ink);color:var(--bg)}
+</style>
+<section class="band" data-view="progressi"><div class="wrap">
+  <h2>I tuoi progressi</h2>
+  <p class="lead">12 caselle = 4 settimane × 3 sessioni. Si riempiono quando finisci una sessione guidata. Il registro resta su questo dispositivo.</p>
+  <div class="log" id="log"></div>
+  <div class="tools"><button id="mark">✓ Segna una sessione fatta</button><button id="undo">Annulla l'ultima</button></div>
+</div></section>
+
+<style>
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:24px}
+.safe div{border-radius:24px;padding:18px 20px;background:color-mix(in srgb,var(--c) 12%,var(--card))}
+.safe h3{font-size:18px;margin-bottom:6px;color:light-dark(color-mix(in srgb,var(--c) 70%,#000),color-mix(in srgb,var(--c) 60%,#fff))}.safe p{margin:0;font-size:16px}
+</style>
+<section class="band" data-view="sicurezza"><div class="wrap">
+  <h2>Prima di cominciare</h2>
+  <div class="safe">
+    <div style="--c:var(--coral)"><h3>Parlane col fisioterapista</h3><p>Con mal di schiena, fratture vertebrali passate o ossa fragili, fate vedere il programma al medico o al fisioterapista prima di iniziare, e chiedete di controllare la vostra tecnica.</p></div>
+    <div style="--c:var(--blue)"><h3>Schiena protetta</h3><p>Il programma evita roll down, crunch, Cento con la testa sollevata, rotolamenti, la sega e le flessioni in avanti a schiena curva. Al loro posto usa le versioni adattate indicate dalla Royal Osteoporosis Society: cerniera d'anca, ponte a schiena dritta, gatto dolce, freccia, stella.</p></div>
+    <div style="--c:var(--pink)"><h3>Mai dolore</h3><p>Fatica e calore muscolare vanno bene, dolore no. Se un movimento fa male, passa alla versione facilitata o saltalo.</p></div>
+    <div style="--c:var(--blue)"><h3>Attrezzatura</h3><p>Un tappetino spesso (almeno 1 cm), un cuscino basso o un asciugamano piegato sotto la testa, una sedia stabile vicina, abbigliamento comodo, acqua.</p></div>
+    <div style="--c:var(--teal)"><h3>Scendere a terra</h3><p>Appoggiati alla sedia, metti un ginocchio a terra, poi l'altro, mani a terra, siediti di lato e rotola sulla schiena. Per rialzarti fai il percorso al contrario, senza fretta.</p></div>
+    <div style="--c:var(--sun)"><h3>Ritmo</h3><p>Tre volte a settimana, con un giorno di riposo in mezzo. Lento è meglio: qualità prima della quantità. Se una settimana è stata dura, ripetila.</p></div>
+    <div style="--c:var(--violet)"><h3>Respiro</h3><p>Non trattenere mai il fiato. Di norma: inspiri dal naso per preparare, espiri dalla bocca mentre fai lo sforzo.</p></div>
+  </div>
+  <p style="color:var(--mut);font-size:14px;margin-top:24px">Questo corso è un'indicazione generale e non sostituisce un istruttore o il parere del medico. Fonti: Royal Osteoporosis Society (Pilates and osteoporosis), NHS Fitness Studio, Ufficio federale dello sport svizzero (mobilesport.ch).</p>
+</div></section>
+
+
+<style>
+[data-view]{display:none}[data-view].on{display:block}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:6px;padding:8px max(3vw,10px) calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabs a{flex:1;max-width:190px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:18px;color:var(--mut);text-decoration:none;font-weight:700;font-size:14px;min-height:56px;justify-content:center}
+.tabs a svg{width:24px;height:24px}
+.tabs a[aria-current=page]{color:var(--ink);background:var(--soft)}
+.tabs a[aria-current=page] svg{color:var(--c)}
+</style>
+<nav class="tabs" aria-label="Sezioni">
+  <a href="#oggi" style="--c:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Oggi</a>
+  <a href="#esercizi" style="--c:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Esercizi</a>
+  <a href="#progressi" style="--c:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progressi</a>
+  <a href="#sicurezza" style="--c:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Sicurezza</a>
+</nav>
+
+<script>
+{
+// Pose: h testa, n collo, c curva della colonna, hp anca, k/f ginocchio/piede (1 = gamba che si muove), s/e/w spalla/gomito/mano
+const o=(b,m)=>({...b,...m});
+const SUP={h:[14,56],n:[21,58],c:[40,58],hp:[58,58],k1:[72,40],f1:[84,62],k2:[72,40],f2:[84,62],s:[24,59],e:[36,61],w:[48,61]};
+const LIFT={h:[20,44],n:[25,50],c:[40,56]};
+const SIDE={h:[16,44],n:[22,48],c:[40,52],hp:[60,54],k1:[78,46],f1:[92,58],k2:[78,50],f2:[92,60],s:[22,50],e:[14,58],w:[24,61]};
+const FOUR={h:[20,26],n:[28,30],c:[52,32],hp:[76,30],k1:[80,61],f1:[102,61],k2:[80,61],f2:[102,61],s:[34,31],e:[34,46],w:[34,61]};
+const PRO={h:[14,54],n:[21,57],c:[44,58],hp:[66,58],k1:[86,59],f1:[106,60],k2:[86,59],f2:[106,60],s:[24,58],e:[30,62],w:[12,61]};
+const SEAT={h:[30,12],n:[32,19],c:[33,38],hp:[36,56],k1:[62,46],f1:[86,62],k2:[62,46],f2:[86,62],s:[32,24],e:[50,24],w:[68,24]};
+const STAND={h:[44,11],n:[44,18],c:[40,30],hp:[44,42],k1:[43,54],f1:[42,65],k2:[47,54],f2:[48,65],s:[44,22],e:[42,31],w:[42,40]};
+const POSE={
+ ginocchia:[SUP,o(SUP,{k1:[58,36],f1:[76,36]})],
+ oscilla:[SUP,o(SUP,{k1:[71,49],k2:[71,49]})],
+ insetto:[o(SUP,{k1:[58,36],f1:[76,36],k2:[58,36],f2:[76,36],e:[24,46],w:[24,34]}),o(SUP,{k1:[58,36],f1:[76,36],k2:[72,40],f2:[84,62],e:[12,60],w:[2,61]})],
+ conchiglia:[SIDE,o(SIDE,{k1:[74,30],f1:[92,56]})],
+ gamba:[o(SIDE,{k1:[80,54],f1:[102,54]}),o(SIDE,{k1:[80,44],f1:[101,36]})],
+ braccio:[FOUR,o(FOUR,{k1:[92,28],f1:[110,26],e:[22,28],w:[8,25]})],
+ cigno:[PRO,o(PRO,{h:[16,43],n:[22,49],c:[42,56],s:[25,51]})],
+ cerchi:[o(SUP,{k1:[62,34],f1:[64,16]}),o(SUP,{k1:[66,34],f1:[76,20]})],
+ sedia:[{h:[43,15],n:[42,22],c:[40,33],hp:[40,44],k1:[54,44],f1:[56,64],k2:[54,44],f2:[56,64],s:[42,25],e:[48,31],w:[44,34]},{h:[55,11],n:[54,18],c:[52,30],hp:[51,42],k1:[54,53],f1:[56,64],k2:[54,53],f2:[56,64],s:[54,21],e:[60,27],w:[56,30]}],
+ cerniera:[STAND,o(STAND,{h:[58,20],n:[53,24],c:[46,33],hp:[40,42],k1:[46,53],k2:[49,53],s:[52,26],e:[52,34],w:[52,41]})],
+ respiro:[o(SUP,{e:[30,50],w:[38,55]}),o(SUP,{c:[40,53],e:[30,47],w:[38,51]})],
+ bacino:[SUP,o(SUP,{c:[40,60],hp:[58,56],k1:[73,39],k2:[73,39]})],
+ tallone:[SUP,o(SUP,{k1:[76,58],f1:[96,60]})],
+ apertura:[SUP,o(SUP,{k1:[74,52],f1:[84,62]})],
+ unagamba:[o(SUP,{k1:[58,36],f1:[76,36]}),o(SUP,{k1:[74,46],f1:[94,50]})],
+ ponte:[SUP,o(SUP,{hp:[60,44],c:[40,51],k1:[76,38],k2:[76,38]})],
+ pmarcia:[o(SUP,{hp:[60,44],c:[40,51],k1:[76,38],k2:[76,38]}),o(SUP,{hp:[60,44],c:[40,51],k1:[64,28],f1:[80,32],k2:[76,38]})],
+ gatto:[FOUR,o(FOUR,{c:[52,22],h:[22,32],n:[29,32]})],
+ freccia:[o(PRO,{e:[36,60],w:[48,61]}),o(PRO,{h:[16,46],n:[22,51],c:[42,57],s:[25,53],e:[37,56],w:[50,57]})],
+ stella:[o(PRO,{s:[22,57],e:[11,61],w:[1,61]}),o(PRO,{s:[22,57],e:[11,57],w:[1,54],k1:[86,56],f1:[106,52]})],
+ avanti:[o(SEAT,{e:[42,34],w:[52,40]}),o(SEAT,{h:[50,15],n:[46,22],c:[41,38],s:[45,25],e:[54,35],w:[64,42]})],
+};
+const pth=p=>`M${p.n} Q${p.c} ${p.hp} L${p.k1} L${p.f1} M${p.hp} L${p.k2} L${p.f2} M${p.s} L${p.e} L${p.w}`;
+// ginnasta illustrata: sagome anatomiche calcolate dalle articolazioni della posa
+const SK='#c88b60',SKD='#a36a44',SKL='#dba27a',HAIR='#22130d',HAIRL='#4b2a1c',LEO='#e2573a',LEOD='#b8402a',LIP='#a8463a';
+const V=(x,y)=>[x,y],ad=(a,b)=>[a[0]+b[0],a[1]+b[1]],sb=(a,b)=>[a[0]-b[0],a[1]-b[1]],ml=(a,k)=>[a[0]*k,a[1]*k];
+const nr=a=>{const l=Math.hypot(a[0],a[1])||1;return[a[0]/l,a[1]/l]},pp=a=>[-a[1],a[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1];
+const DOWN=['fours','prone'];
+let PTS=[];
+// curva morbida (Catmull-Rom) chiusa attraverso i punti
+function smooth(p){const n=p.length,f=v=>v.toFixed(2);let d=`M${f(p[0][0])} ${f(p[0][1])}`;
+ for(let i=0;i<n;i++){const p0=p[(i-1+n)%n],p1=p[i],p2=p[(i+1)%n],p3=p[(i+2)%n];
+  d+=` C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}
+ PTS.push(...p);return d+'Z'}
+const prof=(P,t)=>{for(let i=1;i<P.length;i++)if(t<=P[i][0]){const[a,wa]=P[i-1],[b,wb]=P[i];return wa+(wb-wa)*(t-a)/(b-a)}return P[P.length-1][1]};
+// segmento di arto affusolato da a a b con profilo [t, mezza larghezza]
+function limb(a,b,P){const d=sb(b,a),L=Math.hypot(d[0],d[1])||1,u=ml(d,1/L),n=pp(u),l=[],r=[];
+ for(let i=0;i<=8;i++){const t=i/8,c=ad(a,ml(d,t)),w=prof(P,t);l.push(ad(c,ml(n,w)));r.push(sb(c,ml(n,w)))}
+ const we=prof(P,1),w0=prof(P,0);return smooth([...l,ad(b,ml(u,we*.85)),...r.reverse(),sb(a,ml(u,w0*.85))])}
+const sh=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+const TH=[[0,3.9],[.35,3.4],[1,2.1]],SH=[[0,2.1],[.28,2.5],[.85,1.35],[1,1.25]],FT=[[0,1.45],[.35,1.35],[1,.8]];
+const UA=[[0,1.95],[.35,1.85],[1,1.3]],FA=[[0,1.35],[.3,1.5],[1,.95]],HD=[[0,1.05],[.5,1.25],[1,.6]];
+const TF=[[0,1.9],[.12,3.3],[.3,5],[.45,3.5],[.62,2.9],[.85,3.5],[1,3.3]],TB=[[0,1.9],[.12,3.7],[.3,3.5],[.45,3.1],[.62,2.8],[.85,4.3],[1,3.9]];
+function leg(hp,k,f,fr,col){const s=nr(sb(f,k));let fd;
+ if(f[1]>=56){const dx=f[0]-hp[0];fd=[Math.abs(dx)<6?(Math.sign(fr[0])||1):Math.sign(dx),0]}   // piede appoggiato: parallelo al pavimento
+ else{fd=Math.abs(s[1])<.5?s:[s[1],-s[0]];if(Math.abs(s[1])>=.5&&dt(fd,fr)<0)fd=ml(fd,-1)}
+ return sh(limb(hp,k,TH),col)+sh(limb(k,f,SH),col)+sh(limb(sb(f,ml(fd,1.1)),ad(f,ml(fd,5.6)),FT),col)}
+function body(P,down){PTS=[];
+ const u=nr(sb(P.h,P.n)),fr=down?[u[1],-u[0]]:[-u[1],u[0]];        // u: su della testa, fr: davanti (viso)
+ const L=(x,y)=>ad(ad(P.h,ml(fr,x)),ml(u,y));                      // coordinate locali della testa
+ // busto: lungo la curva della colonna n→c→hp, petto dal lato del viso
+ const Q=t=>ad(ad(ml(P.n,(1-t)**2),ml(P.c,2*(1-t)*t)),ml(P.hp,t*t)),Qd=t=>ad(ml(sb(P.c,P.n),2*(1-t)),ml(sb(P.hp,P.c),2*t));
+ const sg=Math.sign(dt(pp(nr(Qd(.15))),fr))||1,F=[],B=[];
+ for(let i=0;i<=12;i++){const t=.06+.94*i/12,c=Q(t),n=ml(pp(nr(Qd(t))),sg);F.push(ad(c,ml(n,prof(TF,t))));B.push(sb(c,ml(n,prof(TB,t))))}
+ const torso=smooth([...F,ad(P.hp,ml(nr(Qd(1)),3.2)),...B.reverse(),sb(Q(.06),ml(nr(Qd(.06)),1.2))]);
+ // capelli lunghi: nastro mosso che scende per gravità dalla nuca
+ const st=L(-3.6,.6);let en=ad(st,[-3,17]);if(en[1]>66){en=[en[0]-(en[1]-66)*1.1,66]}
+ const mc=ad(ml(ad(st,en),.5),[3.5,0]),hl=[],hr=[];
+ for(let i=0;i<=10;i++){const t=i/10,c=ad(ad(ml(st,(1-t)**2),ml(mc,2*(1-t)*t)),ml(en,t*t)),tg=nr(ad(ml(sb(mc,st),2*(1-t)),ml(sb(en,mc),2*t))),n=pp(tg),w=3.4*(1-t*.55)+.7*Math.sin(t*14);
+  hl.push(ad(c,ml(n,w)));hr.push(sb(c,ml(n,w*.8+.4*Math.cos(t*12))))}
+ const tail=smooth([...hl,ad(en,[0,.8]),...hr.reverse()]);PTS=[];   // i capelli non contano per l'appoggio a terra
+ const strand=k=>{let d='';for(let i=0;i<=10;i++){const t=i/10,c=ad(ad(ml(st,(1-t)**2),ml(mc,2*(1-t)*t)),ml(en,t*t)),n=pp(nr(sb(en,st)));const q=ad(c,ml(n,k*(1-t*.5)+.5*Math.sin(t*13+k)));d+=(i?'L':'M')+q[0].toFixed(2)+' '+q[1].toFixed(2)}return `<path d="${d}" stroke="${HAIRL}" stroke-width=".45" fill="none" opacity=".8"/>`};
+ // testa di profilo e capigliatura
+ const face=smooth([[-2.1,-4.3],[-4,-.6],[-3.3,3.4],[-.6,4.9],[2.6,3.9],[3.7,1.6],[3.6,.7],[4.7,-.5],[3.8,-1.05],[4.05,-1.6],[3.7,-2.2],[3.6,-3.2],[2,-4.4],[1.2,-4.2]].map(p=>L(...p)));
+ const cap=smooth([[3.3,3.3],[1.4,5.2],[-1.8,5.3],[-4.4,2.6],[-4.8,-1.2],[-3.9,-4.6],[-2.3,-2.8],[-1.5,.4],[.6,2.7],[2.4,2.9]].map(p=>L(...p)));
+ const eye=L(2.55,.55),brow=[L(1.8,1.6),L(2.8,1.95),L(3.55,1.55)],lip=L(3.9,-1.6),neck=limb(Q(.02),L(-.2,-2.4),[[0,1.9],[1,1.55]]);
+ const so=P.s,el=P.e,wr=P.w,hd=nr(sb(wr,el));
+ const out=sh(tail,HAIR)+strand(-1.2)+strand(.9)
+  +leg(P.hp,P.k2,P.f2,fr,SKD)
+  +sh(neck,SK)+sh(torso,'url(#leo)')
+  +leg(P.hp,P.k1,P.f1,fr,SK)
+  +sh(limb(so,el,UA),SK)+sh(limb(el,wr,FA),SK)+sh(limb(wr,ad(wr,ml(hd,3.3)),HD),SK)
+  +sh(face,SK)+sh(cap,HAIR)
+  +`<ellipse cx="${eye[0].toFixed(2)}" cy="${eye[1].toFixed(2)}" rx=".55" ry=".4" fill="#1b0f0b"/><path d="M${brow.map(p=>p.map(v=>v.toFixed(2)).join(' ')).join(' L')}" stroke="${HAIR}" stroke-width=".5" fill="none"/><circle cx="${lip[0].toFixed(2)}" cy="${lip[1].toFixed(2)}" r=".5" fill="${LIP}"/>`
+  +`<circle r="1.3" fill="${LEO}" cx="${L(-3.2,3.6)[0].toFixed(2)}" cy="${L(-3.2,3.6)[1].toFixed(2)}"/>`;
+ // appoggia la figura al pavimento e disegna l'ombra
+ let mx=-1e9,x0=1e9,x1=-1e9;for(const p of PTS){if(p[1]>mx)mx=p[1];if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0]}
+ const dy=(65-mx).toFixed(2);
+ return `<ellipse cx="${((x0+x1)/2).toFixed(1)}" cy="65.6" rx="${((x1-x0)/2+2).toFixed(1)}" ry="1.6" fill="#000" opacity=".18"/><g transform="translate(0 ${dy})">${out}</g>`;
+}
+const fig=(x,h,move)=>{const A=POSE[x.id][0];
+ return `<div class="fig"><svg viewBox="0 0 120 70" ${h?`height="${h}"`:''} width="100%" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${move?` data-a="${x.id}"`:''}><defs><linearGradient id="leo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef7352"/><stop offset=".55" stop-color="#e2573a"/><stop offset="1" stop-color="#b8402a"/></linearGradient></defs><line x1="2" y1="65.6" x2="118" y2="65.6" stroke="currentColor" stroke-width="1.4" opacity=".3"/>${x.id==='cerniera'?'<line x1="35" y1="2" x2="35" y2="65.6" stroke="currentColor" stroke-width="1.4" opacity=".3"/>':x.id==='sedia'?'<path d="M28 20V65.6M28 46H45M44 46V65.6M28 46L28 65.6" stroke="currentColor" stroke-width="2.2" opacity=".45" fill="none"/>':''}<g class="b">${body(A,DOWN.includes(x.p))}</g></svg></div>`};
+// animazione via codice: interpola tra posa A e posa B (A → B → A) a ritmo di una ripetizione
+const mix=(A,B,k)=>{const r={};for(const p in A)r[p]=[+(A[p][0]+(B[p][0]-A[p][0])*k).toFixed(1),+(A[p][1]+(B[p][1]-A[p][1])*k).toFixed(1)];return r};
+let last=performance.now();
+const loop=now=>{const dt=Math.min(100,now-last);last=now;
+ for(const sv of document.querySelectorAll('svg[data-a]')){
+  if(!sv.getClientRects().length)continue;
+  const id=sv.dataset.a,x=E.find(e=>e.id===id),d=(id==='cento'?1:x.sec)*1000;
+  if(sv.dataset.p!=='1')sv.ph=(sv.ph||0)+dt; else sv.ph=0;
+  const k=(1-Math.cos(2*Math.PI*((sv.ph||0)%d)/d))/2,P=mix(POSE[id][0],POSE[id][1],k);
+  sv.querySelector('g.b').innerHTML=body(P,DOWN.includes(x.p));
+ }
+ requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+// sec = secondi per ripetizione; sides = 2 se si fa per lato
+const E=[
+ {id:"sedia",n:"Seduto e in piedi dalla sedia",p:"chair",wk:[3, 4],r:6,sec:8,b:"Inspira seduto, espira alzandoti, inspira scendendo piano.",s:["Seduto sul bordo di una sedia stabile appoggiata al muro, piedi a terra larghi come le anche, un po' indietro.", "Incrocia le braccia sul petto, oppure appoggia le mani sulle cosce.", "Espirando inclinati in avanti dalle anche con la schiena dritta e alzati spingendo con i talloni.", "Inspirando torna a sederti piano, senza lasciarti cadere."],e:"Curvare la schiena invece di inclinarsi dalle anche.",f:"Aiutati con le mani sulle cosce o sui braccioli.",h:"Scendi lentamente contando fino a quattro."},
+ {id:"cerniera",n:"Cerniera d'anca al muro",p:"stand",wk:[1, 2, 3, 4],r:6,sec:10,b:"Inspira inclinandoti, espira tornando su.",s:["In piedi, schiena verso il muro con i talloni a 20–30 cm dal muro, ginocchia morbide, mani sulle cosce.", "Allunga la colonna: testa alta, come se un filo ti tirasse verso l'alto.", "Inspirando piega dalle anche: il bacino va indietro verso il muro e il busto si inclina in avanti tutto dritto, come un'asse.", "Scendi solo finché la schiena resta dritta, poi espirando torna su spingendo i piedi a terra."],e:"Arrotondare la schiena o abbassare la testa.",f:"Scendi solo di pochi centimetri.",h:"Fallo senza muro, con le mani sui fianchi."},
+ {id:"respiro",n:"Respirazione laterale",p:"sup",wk:[1, 2],r:6,sec:10,b:"Inspira dal naso in 4 tempi, espira dalla bocca in 6 tempi.",s:["Sdraiato sulla schiena, ginocchia piegate, piedi a terra larghi come le anche, cuscino basso sotto la testa.", "Mani sui lati delle costole.", "Inspirando senti le costole che si allargano nelle mani, la pancia resta tranquilla.", "Espirando le costole si richiudono e l'ombelico si avvicina dolcemente alla colonna."],e:"Alzare le spalle verso le orecchie inspirando.",f:"Fallo seduto su una sedia.",h:"Mantieni l'addome leggermente attivo anche inspirando."},
+ {id:"bacino",n:"Basculamento del bacino",p:"sup",wk:[1],r:8,sec:7,b:"Espira mentre appoggi la schiena, inspira tornando.",s:["Stessa posizione di partenza, braccia lungo i fianchi.", "Espirando avvicina dolcemente la parte bassa della schiena al tappeto, il pube sale di pochissimo.", "Inspirando torna alla curva naturale: è la schiena neutra, la posizione di base di tutti gli esercizi.", "Movimento piccolo e lento: si muove solo il bacino, mai con forza."],e:"Spingere con i glutei o schiacciare forte la schiena.",f:"Riduci ancora l'ampiezza.",h:"Fermati 3 secondi tra le due posizioni, in schiena neutra."},
+ {id:"tallone",n:"Scivolamento del tallone",p:"sup",wk:[1],r:6,sec:8,sides:2,b:"Espira mentre allunghi la gamba, inspira mentre la riporti.",s:["Sdraiato, ginocchia piegate, schiena neutra: né schiacciata né inarcata.", "Attiva dolcemente l'addome basso, come per avvicinare l'ombelico alla colonna.", "Espirando fai scivolare un tallone sul tappeto finché la gamba è distesa.", "Inspirando riportalo, il bacino resta fermo. Poi l'altra gamba."],e:"La schiena si inarca quando la gamba si allunga.",f:"Allunga la gamba solo a metà.",h:"Tieni il tallone sollevato di un centimetro dal tappeto."},
+ {id:'ginocchia',n:'Sollevamento alternato delle ginocchia',p:'sup',wk:[1, 2],r:6,sec:7,sides:2,b:'Espira mentre sollevi la gamba, inspira mentre la riappoggi.',s:['Bacino fermo e pancia attiva.','Espirando solleva un piede finché il ginocchio è sopra l\'anca, ginocchio piegato a 90°.','Inspirando riappoggia il piede senza far rumore.','Alterna le gambe.'],e:'Il bacino si inclina di lato o la schiena si inarca.',f:'Solleva il piede di pochi centimetri.',h:'Alterna senza appoggiare: una scende mentre l\'altra sale.'},
+ {id:'oscilla',n:'Oscillazione delle ginocchia',p:'sup',wk:[1],r:5,sec:8,sides:2,b:'Inspira mentre le ginocchia scendono di lato, espira tornando al centro.',s:['Ginocchia e piedi uniti, braccia aperte a terra.','Inspirando lascia scendere le ginocchia di lato, poco e lentamente.','Le spalle restano appoggiate.','Espirando riportale al centro usando l\'addome. Poi dall\'altra parte.'],e:'Lasciar cadere le ginocchia senza controllo.',f:'Piedi un po\' più larghi e movimento piccolo.',h:'Scendi di più, tenendo una spalla ben a terra.'},
+ {id:"apertura",n:"Apertura del ginocchio",p:"sup",wk:[2, 3],r:6,sec:8,sides:2,b:"Espira aprendo, inspira tornando.",s:["Sdraiato, ginocchia piegate, piedi a terra, braccia lungo i fianchi.", "Il bacino resta fermo e pesante, come una ciotola d'acqua da non rovesciare.", "Espirando lascia aprire un ginocchio di lato, lentamente, solo finché il bacino non si muove.", "Inspirando riportalo al centro. Alterna le gambe."],e:"Il bacino ruota seguendo il ginocchio.",f:"Apri di pochi centimetri.",h:"Fallo con il ginocchio sollevato sopra l'anca."},
+ {id:"unagamba",n:"Allungamento di una gamba",p:"sup",wk:[4],r:6,sec:7,sides:2,b:"Espira mentre allunghi la gamba, inspira mentre la riporti.",s:["Sdraiato con la testa appoggiata, una gamba piegata con il piede a terra.", "Porta l'altro ginocchio sopra l'anca.", "Espirando allunga quella gamba in avanti e in diagonale verso l'alto, la schiena resta ferma sul tappeto.", "Inspirando riportala. Poi cambia gamba."],e:"Allungare la gamba troppo in basso e inarcare la schiena.",f:"Allunga la gamba più in alto, verso il soffitto.",h:"Tieni entrambe le ginocchia sollevate e alterna come se pedalassi."},
+ {id:'cerchi',n:'Cerchi con la gamba',p:'sup',wk:[4],r:5,sec:8,sides:2,b:'Inspira nella prima metà del cerchio, espira nella seconda.',s:['Sdraiato, una gamba piegata con il piede a terra, l\'altra verso il soffitto con il ginocchio morbido.','Bacino fermo, braccia lungo i fianchi che premono leggermente a terra.','Disegna con la gamba sollevata un piccolo cerchio, grande come un piatto.','Cinque cerchi in un verso e cinque nell\'altro, poi cambia gamba.'],e:'Cerchi troppo grandi che fanno dondolare il bacino.',f:'Ginocchio piegato e cerchi piccolissimi.',h:'Gamba più distesa e cerchi un po\' più ampi.'},
+ {id:'insetto',n:'Insetto modificato',p:'sup',wk:[3, 4],r:5,sec:9,sides:2,b:'Espira mentre allunghi, inspira tornando.',s:['Porta le gambe una alla volta a 90°, ginocchia sopra le anche. Braccia verso il soffitto.','Espirando allunga un braccio dietro la testa e appoggia il piede opposto a terra.','Inspirando torna.','Alterna i lati, schiena ferma sul tappeto.'],e:'La schiena si stacca dal tappeto.',f:'Muovi solo le braccia, piedi a terra.',h:'Allunga la gamba senza appoggiare il piede.'},
+ {id:"ponte",n:"Ponte a schiena dritta",p:"bridge",wk:[1, 2],r:6,sec:10,b:"Espira salendo, inspira in alto, espira scendendo.",s:["Sdraiato, ginocchia piegate, piedi larghi come le anche, braccia lungo i fianchi.", "Attiva l'addome e i glutei.", "Espirando solleva il bacino fino a una linea spalle-anche-ginocchia, con la schiena lunga e dritta, tutta insieme.", "Inspirando resta su, espirando scendi lentamente nello stesso modo."],e:"Spingere il bacino troppo in alto e inarcare la schiena.",f:"Solleva il bacino di pochi centimetri.",h:"Resta in alto 3 respiri."},
+ {id:"pmarcia",n:"Ponte con passo",p:"bridge",wk:[3, 4],r:4,sec:12,sides:2,b:"Espira salendo, espira sollevando un piede, inspira riappoggiandolo.",s:["Sali nel ponte a schiena dritta come hai imparato.", "Tieni il bacino alto e fermo, alla stessa altezza dai due lati.", "Espirando solleva di pochi centimetri un piede da terra, poi riappoggialo.", "Alterna i piedi, poi scendi lentamente con la schiena dritta."],e:"Il bacino si abbassa dal lato del piede sollevato.",f:"Solleva solo il tallone, la punta resta a terra.",h:"Porta il ginocchio sopra l'anca prima di riappoggiare il piede."},
+ {id:'conchiglia',n:'Conchiglia',p:'side',wk:[1, 2],r:8,sec:6,sides:2,b:'Espira aprendo, inspira chiudendo.',s:['Sdraiato sul fianco, testa appoggiata sul braccio, ginocchia piegate, talloni uniti.','Il bacino resta verticale, non ruota indietro.','Espirando apri il ginocchio in alto, talloni uniti.','Inspirando chiudi lentamente. Poi cambia lato.'],e:'Il bacino rotola indietro mentre apri.',f:'Apri di poco.',h:'Tieni aperto 2 secondi in alto.'},
+ {id:'gamba',n:'Gamba laterale',p:'side',wk:[3, 4],r:8,sec:6,sides:2,b:'Espira sollevando, inspira abbassando.',s:['Sul fianco, gamba di sotto piegata per stabilità, gamba di sopra distesa.','Allunga la gamba di sopra come se volessi allontanarla da te.','Espirando sollevala a altezza anca, punta del piede in avanti.','Inspirando abbassala con controllo. Poi cambia lato.'],e:'Sollevare troppo e piegarsi in vita.',f:'Movimento piccolo, gamba un po\' piegata.',h:'Disegna 5 piccoli cerchi in alto.'},
+ {id:"gatto",n:"Gatto dolce",p:"fours",wk:[1, 2],r:6,sec:9,b:"Espira arrotondando poco, inspira tornando lungo.",s:["Carponi: mani sotto le spalle, ginocchia sotto le anche, asciugamano sotto le ginocchia.", "Parti con la schiena lunga e piatta, testa in linea.", "Espirando arrotonda dolcemente la schiena verso il soffitto, solo un poco e senza forzare.", "Inspirando torna alla schiena lunga e piatta."],e:"Spingere molto la schiena in alto o lasciar sprofondare la pancia.",f:"Fallo seduto sulla sedia, mani sulle cosce.",h:"Fermati un respiro con la schiena piatta e l'addome attivo."},
+ {id:'braccio',n:'Braccio e gamba opposti',p:'fours',wk:[2, 3, 4],r:5,sec:9,sides:2,b:'Espira allungando, inspira tornando.',s:['Carponi, schiena piatta, addome attivo.','Espirando fai scivolare una gamba indietro sul tappeto e allungala.','Se sei stabile solleva anche il braccio opposto in avanti.','Inspirando torna. Alterna i lati.'],e:'Il bacino ruota o la schiena si inarca.',f:'Solo la gamba, piede che scivola a terra.',h:'Braccio e gamba sollevati per 3 secondi.'},
+ {id:'cigno',n:'Piccolo cigno',p:'prone',wk:[2, 3],r:5,sec:9,b:'Inspira sollevando, espira scendendo.',s:['A pancia in giù, fronte sulle mani sovrapposte o su un asciugamano.','Addome leggermente attivo, gambe distese e rilassate.','Inspirando solleva testa e petto di pochi centimetri, sguardo verso il basso.','Espirando torna giù.'],e:'Spingere con le braccia e piegare il collo all\'indietro.',f:'Solleva solo la testa.',h:'Mani accanto alle spalle, alzati un po\' di più usando la schiena.'},
+ {id:"freccia",n:"La freccia",p:"prone",wk:[3, 4],r:5,sec:10,b:"Inspira per preparare, espira sollevando, inspira tornando giù.",s:["A pancia in giù, un cuscino sottile sotto la pancia, fronte su un asciugamano, braccia lungo i fianchi.", "Allunga le gambe e attiva leggermente l'addome.", "Espirando avvicina le scapole e allunga le mani verso i piedi: testa e petto si sollevano di pochi centimetri, sguardo a terra.", "Resta un respiro e torna giù lentamente."],e:"Alzare il mento e piegare il collo all'indietro.",f:"Solleva solo le mani e le spalle.",h:"Resta sollevato due respiri."},
+ {id:"stella",n:"La stella",p:"prone",wk:[4],r:5,sec:9,sides:2,b:"Espira sollevando, inspira tornando giù.",s:["A pancia in giù, fronte sull'asciugamano, braccia allungate in avanti un po' aperte, gambe aperte come una stella.", "Attiva l'addome e allunga tutto il corpo.", "Espirando solleva di poco un braccio e la gamba opposta, allungandoli lontano.", "Inspirando riappoggiali. Alterna i lati."],e:"Sollevare troppo e inarcare la parte bassa della schiena.",f:"Solleva solo il braccio, oppure solo la gamba.",h:"Solleva anche la testa di un centimetro, sguardo a terra."},
+ {id:"avanti",n:"Allungamento in avanti a schiena dritta",p:"seat",wk:[1, 2, 3, 4],r:5,sec:10,b:"Espira inclinandoti in avanti, inspira tornando su.",s:["Seduto alto su un cuscino o sul bordo di una sedia, gambe un po' aperte e piegate.", "Mani appoggiate sulle cosce, testa in linea con la schiena.", "Espirando inclinati in avanti dalle anche tenendo la schiena dritta, le mani scivolano verso le ginocchia.", "Inspirando torna seduto alto. L'allungamento si sente dietro le cosce, non nella schiena."],e:"Arrotondare la schiena per arrivare più lontano.",f:"Fallo sulla sedia e inclinati pochissimo.",h:"Gambe più distese."},
+];
+const ord=['chair','stand','sup','bridge','side','fours','prone','seat'];
+// colore e nome di ogni posizione del corpo
+const PC={chair:'var(--sun)',stand:'var(--sun)',sup:'var(--teal)',bridge:'var(--teal)',side:'var(--violet)',fours:'var(--blue)',prone:'var(--pink)',seat:'var(--coral)'};
+const PN={chair:'Con la sedia',stand:'In piedi',sup:'Sulla schiena',bridge:'Sulla schiena',side:'Sul fianco',fours:'Carponi',prone:'A pancia in giù',seat:'Seduto'};
+const $=id=>document.getElementById(id);
+let wk=1;
+const st={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+wk=st.get('pil_wk',1);
+let libW=wk;   // filtro della pagina Esercizi (0 = tutti)
+// una ripetizione in più per ogni settimana in cui l'esercizio torna (massimo +2)
+const reps=x=>x.r+(x.id==='cento'?0:Math.min(2,wk-x.wk[0]));
+// tema di ogni settimana
+const WN={1:['Fondamenta','Respiro con le costole, schiena neutra e addome profondo, con movimenti piccoli e sempre a schiena appoggiata.'],2:['Il centro','Il centro tiene ferma la schiena mentre si muovono le gambe; arrivano il lavoro carponi e la prima estensione della schiena.'],3:['Stabilità e forza','Alzarsi dalla sedia, ponte con passo, insetto e la freccia per rinforzare i muscoli della schiena.'],4:['Forza e controllo','Allungamento di una gamba, cerchi con la gamba e la stella: più controllo, sempre con la schiena protetta.']};
+const dur=x=>reps(x)*x.sec*(x.sides||1);
+const dose=x=>`${reps(x)}${x.id==='respiro'?' respiri':x.id==='cento'?' cicli':' volte'}${x.sides?' per lato':''}`;
+const sess=()=>E.filter(x=>x.wk.includes(wk)).sort((a,b)=>ord.indexOf(a.p)-ord.indexOf(b.p));
+// tempo di preparazione: almeno 15 s, o quanto serve alla voce per leggere tutta la spiegazione
+const restDur=x=>Math.max(15,Math.ceil([x.n,dose(x),...x.s,x.b].join(' ').split(/\s+/).length/1.8+(x.s.length+3)*1.2)+6);
+const mmss=s=>Math.floor(s/60)+':'+String(Math.max(0,s%60)).padStart(2,'0');
+
+function render(){
+ $('weeks').innerHTML=[1,2,3,4].map(n=>`<button aria-pressed="${n===wk}" data-w="${n}"><span class="wn">${n}</span>${WN[n][0]}</button>`).join('');
+ const s=sess(),tot=s.reduce((a,x)=>a+dur(x)+restDur(x)+15,0);
+ $('sEx').textContent=s.length;$('sMin').textContent=Math.round(tot/60);
+ $('sessTitle').textContent=`Settimana ${wk} · ${WN[wk][0]}`;$('wkFocus').textContent=WN[wk][1];$('wkHero').textContent=`Settimana ${wk}: ${WN[wk][1]}`;
+ $('list').innerHTML=s.map(x=>`<li class="row" style="--c:${PC[x.p]}">${fig(x,64)}<div><span class="tag">${PN[x.p]}</span>${x.wk[0]===wk&&wk>1?'<span class="tag new">nuovo</span>':''}<h3>${x.n}</h3><button data-ex="${x.id}">Vedi la scheda</button></div><span class="dose">${dose(x)}</span></li>`).join('');
+ $('filt').innerHTML=[0,1,2,3,4].map(n=>`<button aria-pressed="${n===libW}" data-f="${n}">${n?'Settimana '+n:'Tutti'}</button>`).join('');
+ $('lib').innerHTML=[...E].filter(x=>!libW||x.wk.includes(libW)).sort((a,b)=>a.wk[0]-b.wk[0]).map(x=>`<article class="ex" id="ex-${x.id}" style="--c:${PC[x.p]}">${fig(x,90,true)}<span class="tag">${PN[x.p]}</span><h3>${x.n}</h3><div class="meta">Settimana ${x.wk.join(', ')} · ${dose(x)}</div><details><summary>Come si fa</summary><ol>${x.s.map(t=>`<li>${t}</li>`).join('')}</ol><dl><div><dt>Respiro</dt><dd>${x.b}</dd></div><div><dt>Errore comune</dt><dd>${x.e}</dd></div><div><dt>Più facile</dt><dd>${x.f}</dd></div><div><dt>Più impegnativo</dt><dd>${x.h}</dd></div></dl></details></article>`).join('');
+ const log=st.get('pil_log',[]);$('sN').textContent=log.length;
+ $('log').innerHTML=Array.from({length:Math.max(12,log.length)},(_,i)=>log[i]?`<div class="ok">${log[i].d}<br>sett. ${log[i].w}</div>`:`<div>${i+1}</div>`).join('');
+}
+$('weeks').onclick=e=>{const b=e.target.closest('button');if(!b)return;wk=+b.dataset.w;st.set('pil_wk',wk);render();{const l=sess();hk=Math.max(0,l.findIndex(x=>x.wk[0]===wk));hero()}};
+$('list').onclick=e=>{const b=e.target.closest('[data-ex]');if(b){libW=wk;render();location.hash='esercizi';setTimeout(()=>{const c=$('ex-'+b.dataset.ex);c.querySelector('details').open=true;c.scrollIntoView({behavior:'smooth',block:'start'})},80)}};
+$('filt').onclick=e=>{const b=e.target.closest('[data-f]');if(b){libW=+b.dataset.f;render()}};
+// menu: una sezione alla volta, scelta dal #nome nell'indirizzo
+const VIEWS=['oggi','esercizi','progressi','sicurezza'];
+function view(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'oggi';
+ document.querySelectorAll('[data-view]').forEach(e=>e.classList.toggle('on',e.dataset.view===v));
+ document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ window.scrollTo(0,0)}
+addEventListener('hashchange',view);view();
+const today=()=>{const d=new Date();return d.getDate()+'/'+(d.getMonth()+1)};
+const addLog=()=>{const l=st.get('pil_log',[]);l.push({d:today(),w:wk});st.set('pil_log',l);render()};
+$('mark').onclick=addLog;
+$('undo').onclick=()=>{const l=st.get('pil_log',[]);l.pop();st.set('pil_log',l);render()};
+
+// lettore
+// pausa di recupero (secondi) tra la fine di un esercizio e la spiegazione del successivo
+const RIPOSO=15;let recov=false;
+let shown=-1,S=[],i=0,left=0,rest=false,run=false,tm=null,voice=true,lock=null;
+// frasi separate, una alla volta, con micro-pausa fra l'una e l'altra (rate più lento per la spiegazione)
+let sq=0;
+// frasi dette dall'app negli ultimi secondi: servono a scartare l'eco captata dal microfono
+const spoken=[];
+let speaking=false,quietAt=0,sayHook=null,cur=-1;
+// evidenzia il punto letto: k=0 intro, 1..n passaggi, n+1 respiro
+const mark=k=>{cur=k;const li=document.querySelectorAll('#pText li'),n=li.length;li.forEach((e,j)=>e.classList.toggle('now',j===k-1));const br=document.querySelector('#pText .br');if(br)br.classList.toggle('now',k===n+1)};
+const say=(...ts)=>{if(!voice)return;const id=++sq,slow=ts.length>1;speaking=true;try{speechSynthesis.cancel()}catch(e){}
+ const hook=sayHook;sayHook=null;
+ const next=k=>{if(id!==sq||k>=ts.length||!voice){if(id===sq){speaking=false;quietAt=Date.now()+1200;if(hook)hook(-1)}return}if(hook)hook(k);let done=false;const go=()=>{if(done)return;done=true;setTimeout(()=>next(k+1),PAUSA)};
+  spoken.push([Date.now(),ts[k]]);
+  try{const u=new SpeechSynthesisUtterance(ts[k]);u.lang='it-IT';u.rate=slow?.82:.95;u.onend=go;u.onerror=go;speechSynthesis.speak(u)}catch(e){return}
+  setTimeout(go,ts[k].split(/\s+/).length*700+3000)};
+ next(0)};
+const PAUSA=1000;
+const spiega=x=>[`Prossimo esercizio: ${x.n}. ${dose(x)}.`,...x.s,`Respiro: ${x.b}`,'Mettiti in posizione. Si parte tra poco.'];
+function show(){
+ const x=S[i],full=recov?RIPOSO:rest?restDur(x):dur(x);
+ $('pCount').textContent=`Esercizio ${i+1} di ${S.length}`;
+ $('player').dataset.ph=recov?'riposo':rest?'prep':'go';
+ $('pProg').innerHTML=S.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('');
+ if(shown!==i){shown=i;$('pPose').innerHTML=fig(x,200,true)}
+ const sv=$('pPose').querySelector('svg');if(sv)sv.dataset.p=run&&!recov?'':'1';
+ if(recov)$('pText').innerHTML=`<div class="k">Riposo</div><h2>Respira con calma</h2><p class="d">Fra poco: ${S[i+1].n}</p><div class="br">Resta comodo, rilassa spalle e collo. Se ti serve più tempo premi Pausa.</div>`;
+ else $('pText').innerHTML=`<div class="k">${rest?'Preparati: prossimo esercizio':'Esercizio in corso'}</div><h2>${x.n}</h2><p class="d">${dose(x)}</p><ol>${x.s.map((t,j)=>`<li${cur===j+1?' class="now"':''}>${t}</li>`).join('')}</ol><div class="br${cur===x.s.length+1?' now':''}"><b>Respiro.</b> ${x.b}</div>`;
+ $('pTime').textContent=mmss(left);
+ $('ring').style.strokeDashoffset=289*(1-left/full);
+ $('pPlay').innerHTML=run?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pausa</span>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg><span>Riprendi</span>';
+}
+function load(n,withRest){i=n;rest=withRest;recov=false;left=rest?restDur(S[i]):dur(S[i]);cur=-1;if(rest){sayHook=mark;say(...spiega(S[i]))}else say(`${S[i].n}. Via.`);show()}
+function tick(){
+ if(!run)return;left--;
+ if(left===3&&!rest&&!recov)say('Ultime ripetizioni');
+ if(left<=0){
+  if(recov){recov=false;load(i+1,true);return}
+  if(rest){rest=false;cur=-1;left=dur(S[i]);say('Via! '+S[i].b);}
+  else if(i<S.length-1){recov=true;left=RIPOSO;say('Bene, esercizio finito. Riposa e respira con calma.')}
+  else{finish();return}
+ }
+ show();
+}
+function finish(){stop();{const sv=$('pPose').querySelector('svg');if(sv)sv.dataset.p='1'}addLog();say('Sessione completata. Ottimo lavoro!');$('pText').innerHTML='<div class="k">Fatto</div><h2>Sessione completata</h2><p class="d">Bevi un po\' d\'acqua e rialzati con calma, passando dal fianco.</p>';$('pProg').innerHTML=S.map(()=>'<i class="d"></i>').join('');$('player').dataset.ph='go';$('pTime').textContent='✓';$('ring').style.strokeDashoffset=0}
+function stop(){run=false;clearInterval(tm);try{lock&&lock.release()}catch(e){}}
+function startT(){run=true;clearInterval(tm);tm=setInterval(tick,1000);try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{})}catch(e){}}
+$('start').onclick=()=>{S=sess();shown=-1;$('player').classList.add('on');document.body.style.overflow='hidden';load(0,true);startT();show();if(st.get('pil_mic',false)&&!micOn)micToggle()};
+$('pClose').onclick=()=>{stop();sq++;speaking=false;if(micOn)micToggle();try{speechSynthesis.cancel()}catch(e){}$('player').classList.remove('on');document.body.style.overflow=''};
+// Pausa: ferma timer, figura e voce. Riprendi: riparte dal punto della spiegazione interrotto
+function pauseAll(){if(run)stop();quiet();show()}
+function resumeAll(){if(run||!S.length)return;startT();if(rest){const k=Math.max(cur,0),l=spiega(S[i]);sayHook=j=>mark(j<0?-1:j+k);say(...l.slice(k))}show()}
+$('pPlay').onclick=()=>{if(!S.length)return;run?pauseAll():resumeAll()};
+$('pNext').onclick=()=>{if(i<S.length-1)load(i+1,true);else finish()};
+$('pPrev').onclick=()=>{load(Math.max(0,i-1),true)};
+$('pAgain').onclick=()=>{sayHook=mark;say(...spiega(S[i]).slice(0,-1))};
+$('pVoice').onclick=e=>{voice=!voice;e.currentTarget.setAttribute('aria-pressed',voice);e.currentTarget.querySelector('span').textContent=voice?'Voce sì':'Voce no';if(!voice){sq++;try{speechSynthesis.cancel()}catch(e){}}};
+// comandi vocali: riconoscimento di Claude (Chromium / app desktop) oppure quello del browser (Safari, Chrome)
+let mic=null,micOn=false,rec=null,handled=0,lastCmd=0;
+const quiet=()=>{sq++;speaking=false;quietAt=Date.now()+600;try{speechSynthesis.cancel()}catch(e){}};
+// [parole, azione, valida anche mentre l'app sta parlando]
+const CMD=[
+ [['stop','pausa','ferma','fermati','basta','aspetta'],pauseAll,1],
+ [['silenzio','zitto','muto'],()=>{quiet();if(voice)$('pVoice').click()},1],
+ [['vai','procedi','riprendi','continua','parti'],resumeAll],
+ [['avanti','prossimo','successivo','salta'],()=>$('pNext').click()],
+ [['indietro','precedente'],()=>$('pPrev').click()],
+ [['ripeti','rileggi','spiega','descrizione'],()=>$('pAgain').click()],
+ [['voce','parla'],()=>{if(!voice)$('pVoice').click()}],
+ [['esci'],()=>$('pClose').click()],
+ [['comandi','aiuto'],()=>say('Puoi dire: stop, vai, avanti, indietro, ripeti, silenzio, voce, esci.')]
+];
+const ALL=new RegExp('\\b('+CMD.flatMap(c=>c[0]).join('|')+')\\b','g');
+// è eco se almeno metà delle parole sentite compare nelle frasi dette dall'app negli ultimi 15 secondi
+function isEcho(t){const now=Date.now();while(spoken.length&&now-spoken[0][0]>15000)spoken.shift();
+ const ws=t.split(/[^a-zàèéìòù']+/).filter(w=>w.length>2);if(!ws.length)return false;
+ const rec=new Set(spoken.map(x=>x[1]).join(' ').toLowerCase().split(/[^a-zàèéìòù']+/));
+ return ws.filter(w=>rec.has(w)).length/ws.length>=.5}
+function heard(text,fin){
+ const t=String(text||'').toLowerCase(),m=t.match(ALL)||[];
+ const busy=speaking||Date.now()<quietAt,echo=isEcho(t);
+ if(!busy&&!echo&&t.trim()&&!$('pHeard').classList.contains('hit'))$('pHeard').textContent='Ho sentito: «'+t.trim()+'»';
+ if(m.length>handled&&Date.now()-lastCmd>1200){
+  const w=m[m.length-1],c=CMD.find(c=>c[0].includes(w));
+  if(c&&(c[2]||(!busy&&!echo))){lastCmd=Date.now();c[1]();const h=$('pHeard');h.textContent='✓ '+w;h.className='hit';setTimeout(()=>{h.className='';h.textContent=''},1500)}
+ }
+ handled=fin?0:m.length;
+}
+function updMic(msg){$('pMic').setAttribute('aria-pressed',micOn);$('pMic').querySelector('span').textContent=micOn?'In ascolto':'Comandi vocali';$('pHelp').hidden=!micOn;if(msg)$('pHeard').textContent=msg}
+function micToggle(){
+ if(micOn){micOn=false;try{rec&&rec.stop()}catch(e){}try{mic&&mic.stop().catch(()=>{})}catch(e){}updMic('');return}
+ if(mic){micOn=true;updMic('');mic.start().catch(e=>{micOn=false;updMic(String(e&&e.message||e).includes('not_granted')?'Microfono non autorizzato.':'Microfono non disponibile: tocca di nuovo per riprovare.')});return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){updMic('Questo browser non riconosce la voce. Prova con Safari su iPad o con Chrome.');return}
+ if(!rec){rec=new SR();rec.lang='it-IT';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{for(let k=e.resultIndex;k<e.results.length;k++)heard(e.results[k][0].transcript,e.results[k].isFinal)};
+  rec.onend=()=>{handled=0;if(micOn)setTimeout(()=>{try{rec.start()}catch(e){}},250)};
+  rec.onerror=e=>{if(['not-allowed','service-not-allowed','network','audio-capture'].includes(e.error)){micOn=false;updMic(e.error==='network'?'Il riconoscimento vocale di questo browser non è disponibile (serve Safari o Chrome).':'Microfono non autorizzato o non disponibile in questa finestra.')}}}
+ micOn=true;updMic('');try{rec.start()}catch(e){}
+}
+$('pMic').onclick=()=>{micToggle();st.set('pil_mic',micOn)};   // ricorda la scelta per le sessioni successive
+try{window.claude&&window.claude.use('dictation').then(d=>{if(!d)return;mic=d;
+ d.onPartial(({text})=>heard(text,false));d.onFinal(({text})=>heard(text,true));
+ d.onState(({state})=>{if(state==='idle'&&micOn){micOn=false;handled=0;updMic('Microfono spento: tocca «Comandi vocali» per riattivarlo.')}})}).catch(()=>{})}catch(e){}
+// copertina: la ginnasta mostra a rotazione gli esercizi della settimana
+let hk=0;const hero=()=>{const s=sess(),x=s[hk%s.length];hk++;$('heroFig').innerHTML=fig(x,0,true);$('heroCap').textContent=`${x.n} · ${PN[x.p]}`};
+hero();setInterval(hero,9000);
+render();
+}
+</script>
+</body>
+</html>
