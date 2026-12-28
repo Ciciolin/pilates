@@ -553,7 +553,8 @@ let sq=0;
 const spoken=[];
 let speaking=false,quietAt=0,sayHook=null,cur=-1;
 // evidenzia il punto letto: k=0 intro, 1..n passaggi, n+1 respiro
-const mark=k=>{cur=k;const li=document.querySelectorAll('#pText li'),n=li.length;li.forEach((e,j)=>e.classList.toggle('now',j===k-1));const br=document.querySelector('#pText .br');if(br)br.classList.toggle('now',k===n+1)};
+// a fine spiegazione (k = -1) parte subito il conto alla rovescia: 1 secondo di respiro, poi 3, 2, 1, via
+const mark=k=>{cur=k;if(k===-1&&rest&&!recov&&run&&left>4){left=4;show()}const li=document.querySelectorAll('#pText li'),n=li.length;li.forEach((e,j)=>e.classList.toggle('now',j===k-1));const br=document.querySelector('#pText .br');if(br)br.classList.toggle('now',k===n+1)};
 const say=(...ts)=>{if(!voice)return;const id=++sq,slow=ts.length>1;speaking=true;try{speechSynthesis.cancel()}catch(e){}
  const hook=sayHook;sayHook=null;
  const next=k=>{if(id!==sq||k>=ts.length||!voice){if(id===sq){speaking=false;quietAt=Date.now()+1200;if(hook)hook(-1)}return}if(hook)hook(k);let done=false;const go=()=>{if(done)return;done=true;setTimeout(()=>next(k+1),PAUSA)};
