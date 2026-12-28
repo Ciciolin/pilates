@@ -107,6 +107,7 @@ button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--
 .dots i{flex:1;height:8px;border-radius:8px;background:var(--line)}
 .dots i.d{background:color-mix(in srgb,var(--ph) 45%,var(--line))}.dots i.c{background:var(--ph)}
 .heard{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--mut);min-height:22px}
+.vwarn{background:#fff1c2;color:#5a3d00;border-radius:16px;padding:8px 14px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.vwarn[hidden]{display:none}.vwarn button{min-height:40px;font-size:15px;background:#5a3d00;color:#fff}
 .heard b{color:var(--ink)}.heard .hit{color:var(--coral);font-weight:800}
 .pmain{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(14px,2.5vw,32px);align-items:center;overflow:auto}
 .vis{border-radius:32px;background:linear-gradient(160deg,color-mix(in srgb,var(--ph) 22%,var(--card)),color-mix(in srgb,var(--ph) 8%,var(--card)));padding:clamp(10px,1.6vw,20px) clamp(6px,1vw,12px);transition:background .5s}
@@ -150,6 +151,7 @@ svg[data-a]{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:
     </div>
   </div>
   <div class="dots" id="pProg"></div>
+  <div class="vwarn" id="vwarn" hidden>La voce non si sente. Controlla il volume, poi <button id="vfix">Riattiva la voce</button></div>
   <div class="heard"><span id="pHeard"></span><span id="pHelp" hidden>Di': <b>stop</b> · <b>vai</b> · <b>avanti</b> · <b>indietro</b> · <b>ripeti</b> · <b>silenzio</b> · <b>voce</b> · <b>esci</b></span></div>
   <div class="pmain">
     <div class="vis"><div class="pfig">
@@ -553,15 +555,27 @@ let sq=0;
 const spoken=[];
 let speaking=false,quietAt=0,sayHook=null,cur=-1;
 // evidenzia il punto letto: k=0 intro, 1..n passaggi, n+1 respiro
-// a fine spiegazione (k = -1) parte subito il conto alla rovescia: 1 secondo di respiro, poi 3, 2, 1, via
-const mark=k=>{cur=k;if(k===-1&&rest&&!recov&&run&&left>4){left=4;show()}const li=document.querySelectorAll('#pText li'),n=li.length;li.forEach((e,j)=>e.classList.toggle('now',j===k-1));const br=document.querySelector('#pText .br');if(br)br.classList.toggle('now',k===n+1)};
-const say=(...ts)=>{if(!voice)return;const id=++sq,slow=ts.length>1;speaking=true;try{speechSynthesis.cancel()}catch(e){}
+// a fine spiegazione (k = -1): circa 4 secondi per mettersi in posizione, poi 3, 2, 1, via
+const mark=k=>{cur=k;if(k===-1&&rest&&!recov&&run&&left>7){left=7;show()}const li=document.querySelectorAll('#pText li'),n=li.length;li.forEach((e,j)=>e.classList.toggle('now',j===k-1));const br=document.querySelector('#pText .br');if(br)br.classList.toggle('now',k===n+1)};
+// voce italiana scelta esplicitamente (se disponibile)
+let VOX=null,vfail=0;const pickV=()=>{try{const vs=speechSynthesis.getVoices();VOX=vs.find(v=>/^it/i.test(v.lang)&&/alice|federica|elsa|paola|google/i.test(v.name))||vs.find(v=>/^it/i.test(v.lang))||null}catch(e){}};
+try{pickV();speechSynthesis.addEventListener('voiceschanged',pickV)}catch(e){}
+// interrompe la voce solo se sta davvero parlando: interruzioni ripetute bloccano la sintesi vocale di Chrome sul Mac
+const hush=()=>{try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();return true}}catch(e){}return false};
+const say=(...ts)=>{if(!voice)return;const id=++sq,slow=ts.length>1;speaking=true;const was=hush();
  const hook=sayHook;sayHook=null;
- const next=k=>{if(id!==sq||k>=ts.length||!voice){if(id===sq){speaking=false;quietAt=Date.now()+1200;if(hook)hook(-1)}return}if(hook)hook(k);let done=false;const go=()=>{if(done)return;done=true;setTimeout(()=>next(k+1),PAUSA)};
+ const next=k=>{if(id!==sq||k>=ts.length||!voice){if(id===sq){speaking=false;quietAt=Date.now()+1200;if(hook)hook(-1)}return}if(hook)hook(k);
+  let done=false,started=false;const t0=Date.now(),est=ts[k].split(/\s+/).length*(slow?470:400)+300;
+  // se la frase "finisce" senza essere stata pronunciata, aspetta comunque il tempo di lettura
+  const go=()=>{if(done)return;done=true;const el=Date.now()-t0;if(!started&&el<est){vfail++;if(vfail>=2)voiceWarn(true)}else if(started){vfail=0;voiceWarn(false)}
+   setTimeout(()=>next(k+1),PAUSA+(!started?Math.max(0,est-el):0))};
   spoken.push([Date.now(),ts[k]]);
-  try{const u=new SpeechSynthesisUtterance(ts[k]);u.lang='it-IT';u.rate=slow?.82:.95;u.onend=go;u.onerror=go;speechSynthesis.speak(u)}catch(e){return}
-  setTimeout(go,ts[k].split(/\s+/).length*700+3000)};
- next(0)};
+  try{const u=new SpeechSynthesisUtterance(ts[k]);u.lang='it-IT';if(VOX)u.voice=VOX;u.rate=slow?.82:.95;u.onstart=()=>{started=true};u.onend=go;u.onerror=go;
+   try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u)}catch(e){return}
+  setTimeout(go,est+4000)};
+ if(was)setTimeout(()=>next(0),120);else next(0)};
+// avviso con pulsante quando la voce non esce
+function voiceWarn(on){const w=$('vwarn');if(w)w.hidden=!on}
 const PAUSA=1000;
 const spiega=x=>[`Prossimo esercizio: ${x.n}. ${dose(x)}.`,...x.s,`Respiro: ${x.b}`,'Mettiti in posizione. Si parte tra poco.'];
 function show(){
@@ -610,11 +624,12 @@ $('pAgain').onclick=()=>{sayHook=mark;say(...spiega(S[i]).slice(0,-1))};
  tb.addEventListener('pointerdown',e=>{sk=true;tb.classList.add('sk');try{tb.setPointerCapture(e.pointerId)}catch(_){}seek(e)});
  tb.addEventListener('pointermove',e=>{if(sk)seek(e)});
  for(const t of['pointerup','pointercancel'])tb.addEventListener(t,()=>{sk=false;tb.classList.remove('sk')})}
+$('vfix').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}pickV();vfail=0;voiceWarn(false);if(!voice)$('pVoice').click();setTimeout(()=>{try{const u=new SpeechSynthesisUtterance('Voce attiva');u.lang='it-IT';if(VOX)u.voice=VOX;speechSynthesis.speak(u)}catch(e){}},150)};
 $('pView').onclick=()=>{const sv=$('pPose').querySelector('svg');if(sv){sv._yaw=0;sv._pitch=PITCH}};
 $('pVoice').onclick=e=>{voice=!voice;e.currentTarget.setAttribute('aria-pressed',voice);e.currentTarget.querySelector('span').textContent=voice?'Voce sì':'Voce no';if(!voice){sq++;try{speechSynthesis.cancel()}catch(e){}}};
 // comandi vocali: riconoscimento di Claude (Chromium / app desktop) oppure quello del browser (Safari, Chrome)
 let mic=null,micOn=false,rec=null,handled=0,lastCmd=0;
-const quiet=()=>{sq++;speaking=false;quietAt=Date.now()+600;try{speechSynthesis.cancel()}catch(e){}};
+const quiet=()=>{sq++;speaking=false;quietAt=Date.now()+600;hush()};
 // [parole, azione, valida anche mentre l'app sta parlando]
 const CMD=[
  [['stop','pausa','ferma','fermati','basta','aspetta'],pauseAll,1],
