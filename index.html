@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Pilates base</title>
-<meta name="claude:search" content="Corso base di Pilates in quattro settimane per principianti adulti con mal di schiena, con esercizi adattati per proteggere la colonna, pensato per iPad. Si sceglie la settimana, si avvia una sessione guidata con timer, voce, comandi vocali e istruzioni passo passo, e si consultano le schede dei singoli esercizi con varianti più facili o più impegnative. Una ginnasta illustrata in 3D, che si può ruotare con il dito, con lunghi capelli scuri mossi e body corallo, mostra il movimento a ritmo di respiro. Ha un registro delle sessioni svolte e consigli di sicurezza. Design moderno e colorato: corallo, turchese e giallo, schede arrotondate, un colore per ogni posizione del corpo.">
+<meta name="claude:search" content="Corso base di Pilates in quattro settimane per principianti adulti con mal di schiena, con esercizi adattati per proteggere la colonna, pensato per iPad. Si sceglie la settimana, si avvia una sessione guidata con timer, voce, comandi vocali e istruzioni passo passo, e si consultano le schede dei singoli esercizi con varianti più facili o più impegnative. Una ginnasta illustrata in 3D con chiaroscuro e volto realistico, che si può ruotare con il dito, con lunghi capelli scuri mossi e body corallo, mostra il movimento a ritmo di respiro. Ha un registro delle sessioni svolte e consigli di sicurezza. Design moderno e colorato: corallo, turchese e giallo, schede arrotondate, un colore per ogni posizione del corpo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -113,7 +113,9 @@ button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--
 .pfig{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
 .pfig .pose{width:100%;color:var(--ink)}
 .pfig .pose svg{width:100%;height:auto;max-height:50vh}
-.tbar{width:78%;height:8px;border-radius:8px;background:color-mix(in srgb,var(--ph) 20%,transparent);overflow:hidden}.tbar i{display:block;height:100%;width:0;background:var(--ph);border-radius:8px;transition:width .9s linear}
+.tbar{width:80%;height:34px;display:flex;align-items:center;cursor:pointer;touch-action:none}.tbar span{flex:1;height:10px;border-radius:8px;background:color-mix(in srgb,var(--ph) 22%,transparent);position:relative}
+.tbar i{display:block;position:relative;height:100%;width:0;background:var(--ph);border-radius:8px;transition:width .9s linear}.tbar i::after{content:'';position:absolute;right:-11px;top:50%;width:22px;height:22px;border-radius:50%;background:var(--ph);border:3px solid var(--card);transform:translateY(-50%);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tbar.sk i{transition:none}
 .time{font-size:clamp(34px,5vw,52px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
 .hint{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--mut);text-align:center}
 .hint button{min-height:38px;font-size:14px;padding:0 14px;background:var(--card);color:var(--ink)}
@@ -153,8 +155,8 @@ svg[data-a]{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:
     <div class="vis"><div class="pfig">
       <div class="pose" id="pPose"></div>
       <div class="time" id="pTime">0:00</div>
-      <div class="tbar"><i id="ring"></i></div>
-      <div class="hint"><span>Trascina la figura per girarla, in su e in giù per vederla dall'alto</span><button id="pView">Vista di lato</button></div>
+      <div class="tbar" id="tbar" role="slider" aria-label="Posizione nell'esercizio"><span><i id="ring"></i></span></div>
+      <div class="hint"><span>Trascina la figura per girarla (in su e in giù per vederla dall'alto). Tocca la barra per andare avanti o indietro.</span><button id="pView">Vista di lato</button></div>
     </div></div>
     <div class="ptext" id="pText"></div>
   </div>
@@ -295,7 +297,7 @@ function limb(a,b,P){const d=sb(b,a),L=Math.hypot(d[0],d[1])||1,u=ml(d,1/L),n=pp
  for(let i=0;i<=8;i++){const t=i/8,c=ad(a,ml(d,t)),w=prof(P,t);l.push(ad(c,ml(n,w)));r.push(sb(c,ml(n,w)))}
  const we=prof(P,1),w0=prof(P,0);return smooth([...l,ad(b,ml(u,we*.85)),...r.reverse(),sb(a,ml(u,w0*.85))])}
 const sh=(d,c,o)=>`<path d="${d}" fill="${c}"${o?` opacity="${o}"`:''}/>`;
-const TH=[[0,3.9],[.35,3.4],[.8,2.3],[1,2.1]],SH=[[0,2.1],[.28,2.55],[.85,1.35],[1,1.25]],FT=[[0,1.45],[.35,1.35],[1,.8]];
+const TH=[[0,3.5],[.3,3.15],[.8,2.05],[1,1.9]],SH=[[0,1.9],[.28,2.3],[.85,1.2],[1,1.1]],FT=[[0,1.45],[.35,1.35],[1,.8]];
 const UA=[[0,1.95],[.3,1.9],[1,1.3]],FA=[[0,1.35],[.28,1.55],[1,.95]],HD=[[0,1.05],[.5,1.25],[1,.6]];
 // busto: davanti (petto), dietro (schiena) e mezza larghezza (spalle, vita, fianchi)
 const TF=[[0,1.9],[.12,3.3],[.3,5],[.45,3.5],[.62,2.9],[.85,3.5],[1,3.3]],TB=[[0,1.9],[.12,3.7],[.3,3.5],[.45,3.1],[.62,2.8],[.85,4.3],[1,3.9]];
@@ -314,7 +316,7 @@ function prep(){if(PREP)return;PREP=true;
 function cam(yaw,pitch){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  const P=p=>{const x=p[0]-60,z=p[2]||0,X=x*cy+z*sy,D=-x*sy+z*cy,Y=p[1]-45;return[60+X,45+Y*cp+D*sp,D*cp-Y*sp]};
  const Pd=v=>{const X=v[0]*cy+(v[2]||0)*sy,D=-v[0]*sy+(v[2]||0)*cy;return[X,v[1]*cp+D*sp]};return{P,Pd}}
-function body(P,x,yaw,pitch){
+function body(P,x,yaw,pitch,GP='t'){
  const down=DOWN.includes(x.p),Z=k=>P['z'+k]?P['z'+k][0]:0;
  const u=nr(sb(P.h,P.n)),fr=down?[u[1],-u[0]]:[-u[1],u[0]];        // u: su della testa, fr: davanti (viso)
  const Q=t=>ad(ad(ml(P.n,(1-t)**2),ml(P.c,2*(1-t)*t)),ml(P.hp,t*t)),Qd=t=>ad(ml(sb(P.c,P.n),2*(1-t)),ml(sb(P.hp,P.c),2*t));
@@ -344,8 +346,13 @@ function body(P,x,yaw,pitch){
   const [a,b,c,d]=[S,Ee,Ww,Hh].map(pr);return[(a[2]+b[2]+c[2])/3,[[a,b,UA],[b,c,FA],[c,d,HD]]]};
  const limbs=[legZ(P.k1,P.f1,Z('k1'),Z('f1'),Z('h1')),legZ(P.k2,P.f2,Z('k2'),Z('f2'),Z('h2')),armZ(P.s,P.e,P.w,Z('s1'),Z('e'),Z('w')),armZ(P.s2,P.e2,P.w2,Z('s2'),Z('e2'),Z('w2'))];
  const tor=pr(W(Q(.5),0))[2];
- for(const[d,segs]of limbs){const near=d>=tor-.01,col=near?SK:SKD;let g='';
-  for(const[a,b,p]of segs){g+=sh(limb(a,b,p),col);if(near)g+=sh(limb(ad(a,[-.3,-.45]),ad(b,[-.3,-.45]),p.map(([t,w])=>[t,w*.38])),SKL,.38)}
+ // chiaroscuro: sfumatura trasversale a ogni parte del corpo, con la luce dall'alto a sinistra
+ const LT=nr([-.55,-.85]),defs=[];let gid=0;
+ const grad=(a,b,w,stops)=>{const c=ml(ad(a,b),.5),n0=pp(nr(sb(b,a))),n=dt(n0,LT)<0?ml(n0,-1):n0,p1=sb(c,ml(n,w)),p2=ad(c,ml(n,w)),id=GP+'g'+(gid++);
+  defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f2(p1[0])}" y1="${f2(p1[1])}" x2="${f2(p2[0])}" y2="${f2(p2[1])}">${stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`);return`url(#${id})`};
+ const SKN=[[0,'#86522f'],[.3,'#b2754b'],[.62,'#cf9468'],[.84,'#e4ae84'],[1,'#c48a60']],SKF=[[0,'#6a3f25'],[.4,'#8f5b39'],[.8,'#a86f4a'],[1,'#9a6441']];
+ for(const[d,segs]of limbs){const near=d>=tor-.01;let g='';
+  for(const[a,b,p]of segs){const w=Math.max(...p.map(q=>q[1]));g+=sh(limb(a,b,p),grad(a,b,w,near?SKN:SKF))}
   add(d,g)}
  // busto: sezione ellittica (profondità petto/schiena × larghezza) vista dalla camera
  const F=[],B=[],Zd=C.Pd([0,0,1]);
@@ -353,31 +360,65 @@ function body(P,x,yaw,pitch){
   const n2=pp(nr(sb(c2,c0))),nw=ml(pp(nr(Qd(t))),sg),a=dt(C.Pd([nw[0],nw[1],0]),n2),bb=dt(Zd,n2),w=prof(TW,t);
   const fF=Math.hypot(prof(TF,t)*a,w*bb),fB=Math.hypot(prof(TB,t)*a,w*bb);
   F.push(ad(c,ml(n2,a>=0?fF:fB)));B.push(sb(c,ml(n2,a>=0?fB:fF)))}
- const hpP=pr(W(P.hp,0)),end=nr(sb(hpP,pr(W(Q(.9),0))));
- add(tor,sh(smooth([...F,ad(hpP,ml(end,3)),...B.reverse()]),'url(#leo)'));
- // testa: direzione del viso in 3D, capelli, occhi visibili solo dal lato giusto
- const H=W(P.h,0),fr3=[fr[0],fr[1],0],u3=[u[0],u[1],0],L3=(a,b,c)=>A3(A3(A3(H,M3(fr3,a)),M3(u3,b)),[0,0,c]);
- const hp_=pr(H),facing=C.Pd(fr3),fdep=(()=>{const p=pr(A3(H,fr3));return p[2]-hp_[2]})();
- const neckA=pr(W(Q(.02),0)),neckB=pr(L3(-.2,-2.4,0));
- add(tor+.05,sh(limb(neckA,neckB,[[0,1.9],[1,1.6]]),SK));
- // capelli lunghi: dalla nuca scendono per gravità
- const st=L3(-3.6,.6,0);let en=A3(st,[-3,17,0]);if(en[1]>65.4){en=[en[0]-(en[1]-65.4)*1.1,65.4,en[2]]}
- const mc=A3(M3(A3(st,en),.5),[3.5,0,0]),hl=[],hr=[];
- const bez=t=>A3(A3(M3(st,(1-t)**2),M3(mc,2*(1-t)*t)),M3(en,t*t));
- for(let i=0;i<=10;i++){const t=i/10,c=pr(bez(t)),tg=nr(sb(pr(bez(Math.min(1,t+.05))),pr(bez(Math.max(0,t-.05))))),n=pp(tg),w=3.4*(1-t*.55)+.7*Math.sin(t*14);
-  hl.push(ad(c,ml(n,w)));hr.push(sb(c,ml(n,w*.8+.4*Math.cos(t*12))))}
- let hair=sh(smooth([...hl,...hr.reverse()]),HAIR);
- for(const k of[-1.1,.9]){let d='';for(let i=0;i<=10;i++){const t=i/10,c=pr(bez(t)),n=pp(nr(sb(pr(en),pr(st))));const q=ad(c,ml(n,k*(1-t*.5)+.5*Math.sin(t*13+k)));d+=(i?'L':'M')+f2(q[0])+' '+f2(q[1])}hair+=`<path d="${d}" stroke="${HAIRL}" stroke-width=".45" fill="none" opacity=".8"/>`}
- add(pr(st)[2]-.6,hair);
- const back=pr(L3(-1.3,.5,0)),front=pr(L3(.8,0,0)),circ=(p,r,c)=>`<circle cx="${f2(p[0])}" cy="${f2(p[1])}" r="${r}" fill="${c}"/>`;
- let head=fdep>=0?circ(back,5.3,HAIR)+circ(front,4.6,SK):circ(front,4.6,SK)+circ(back,5.3,HAIR);
- if(fdep>-.3){
-  const nose=[L3(3.6,1,0),L3(5,-.5,0),L3(3.7,-1.1,0)].map(pr);head+=`<path d="M${nose.map(p=>f2(p[0])+' '+f2(p[1])).join(' L')}Z" fill="${SK}"/>`;
-  for(const s of[-1.6,1.6]){const e=pr(L3(3.1,.6,s));if(e[2]>=hp_[2]-.2){const b1=pr(L3(2.6,1.8,s*.5)),b2=pr(L3(3.3,1.7,s*1.35));
-   head+=`<ellipse cx="${f2(e[0])}" cy="${f2(e[1])}" rx=".55" ry=".42" fill="#1b0f0b"/><path d="M${f2(b1[0])} ${f2(b1[1])}L${f2(b2[0])} ${f2(b2[1])}" stroke="${HAIR}" stroke-width=".5"/>`}}
-  const lp=pr(L3(3.9,-1.7,0));head+=`<ellipse cx="${f2(lp[0])}" cy="${f2(lp[1])}" rx=".75" ry=".42" fill="${LIP}"/>`}
- const clip=pr(L3(-3,3.7,0));if(clip[2]>=hp_[2]-1)head+=circ(clip,1.3,LEO);
- add(tor+.1+(fdep<0?-.2:0)+(hp_[2]-tor)*.5,head);
+ const hpP=pr(W(P.hp,0)),end=nr(sb(hpP,pr(W(Q(.9),0)))),tA=pr(W(Q(.15),0));
+ add(tor,sh(smooth([...F,ad(hpP,ml(end,3)),...B.reverse()]),grad(tA,hpP,5.5,[[0,'#8f2e1d'],[.32,'#c4442c'],[.66,'#e8603f'],[.86,'#f58b67'],[1,'#d4553a']])));
+ // testa: ellissoide orientato con il viso; tutto è nel riferimento della testa, così segue ogni rotazione
+ const H=W(P.h,0),fr3=[fr[0],fr[1],0],u3=[u[0],u[1],0],s3=[0,0,1];
+ const L3=(a,b,c)=>A3(A3(A3(H,M3(fr3,a)),M3(u3,b)),M3(s3,c)),hp_=pr(H);
+ const vis=(p,n)=>pr(A3(p,n))[2]-pr(p)[2]>0;                     // la superficie guarda verso chi osserva?
+ const nL=(a,b,c)=>N3(A3(A3(M3(fr3,a),M3(u3,b)),M3(s3,c)));
+ const neckA=pr(W(Q(.02),0)),neckB=pr(L3(-.3,-3.2,0));
+ add(tor+.05,sh(limb(neckA,neckB,[[0,1.8],[1,1.55]]),grad(neckA,neckB,1.8,SKN)));
+ const RX=3.9,RY=4.7,RZ=3.6,out=[],face=[];
+ const ell=(cx,cy,cz,rx,ry,rz,isFace)=>{for(let i=0;i<12;i++){const la=-Math.PI/2+Math.PI*(i+.5)/12;for(let j=0;j<18;j++){const lo=2*Math.PI*j/18,dx=Math.cos(la)*Math.cos(lo),dz=Math.cos(la)*Math.sin(lo),dy=Math.sin(la);
+   const p=L3(cx+dx*rx,cy+dy*ry,cz+dz*rz),q=pr(p);out.push(q);if(isFace(dx,dy)&&vis(p,nL(dx/rx,dy/ry,dz/rz)))face.push(q)}}};
+ ell(.3,0,0,RX,RY,RZ,(dx,dy)=>dx>.38&&dy<.55);                     // cranio: il viso è la parte davanti, sotto l'attaccatura
+ ell(1.5,-2.9,0,2.6,2.1,2.75,dx=>dx>-.2);                           // mascella e mento
+ const hull=pts=>{const p=pts.map(q=>[q[0],q[1]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);if(p.length<3)return p;const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+  for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}for(const q of p.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}return lo.slice(0,-1).concat(up.slice(0,-1))};
+ const poly=(pts,fill,ex='')=>pts.length>2?`<path d="M${pts.map(p=>f2(p[0])+' '+f2(p[1])).join(' L')}Z" fill="${fill}"${ex}/>`:'';
+ const hc=pr(L3(-.6,1.2,0)),hcA=pr(L3(1.5,3.5,0));
+ let head=poly(hull(out),grad(hcA,hc,4.8,[[0,'#120a07'],[.55,'#2a170f'],[.85,'#4a2a1a'],[1,'#2a170f']]),' stroke="#120a07" stroke-width=".25" stroke-linejoin="round"');
+ const faceVis=face.length>8;
+ if(faceVis){const fh=hull(face),fA=pr(L3(1,1,-2)),fB=pr(L3(1,-1,2));head+=poly(fh,grad(fA,fB,3,[[0,'#a7693f'],[.4,'#c98d62'],[.75,'#dca277'],[1,'#c48a5f']]));
+  // frangia/attaccatura dei capelli sopra la fronte
+  const fr_=[];for(let j=-8;j<=8;j++){const c=j/8*1.05,p=L3(RX*.78*Math.cos(c)+.3,RY*.58,RZ*.95*Math.sin(c));if(vis(p,nL(Math.cos(c),.7,Math.sin(c))))fr_.push(pr(p))}
+  for(let j=8;j>=-8;j--){const c=j/8*1.05,p=L3(RX*.55*Math.cos(c)+.3,RY*.86,RZ*.7*Math.sin(c));if(vis(p,nL(Math.cos(c),1.4,Math.sin(c))))fr_.push(pr(p))}
+  if(fr_.length>4)head+=`<path d="${smooth(fr_)}" fill="#24140d"/>`;
+  // occhi (bianco, iride, ciglia), sopracciglia, guance, naso, labbra
+  const sd=C.Pd(s3),ang=Math.atan2(sd[1],sd[0])*180/Math.PI;
+  for(const sgn of[-1,1]){const p=L3(RX*.74+.3,.45,sgn*1.5),n=nL(.8,.1,sgn*.55);const q=pr(p),kd=pr(A3(p,n))[2]-q[2];if(kd<.25)continue;
+   const k=Math.max(.3,Math.min(1,kd*1.3)),tr=`transform="rotate(${f2(ang)} ${f2(q[0])} ${f2(q[1])})"`;
+   const b1=pr(L3(RX*.8+.3,1.45,sgn*.7)),b2=pr(L3(RX*.68+.3,1.6,sgn*1.6)),b3=pr(L3(RX*.45+.3,1.45,sgn*2.4)),ck=pr(L3(RX*.7+.3,-1.1,sgn*1.9));
+   head+=`<ellipse cx="${f2(ck[0])}" cy="${f2(ck[1])}" rx="1.1" ry=".7" fill="#e07a6a" opacity=".22"/>`
+    +`<ellipse cx="${f2(q[0])}" cy="${f2(q[1])}" rx="${f2(.7*k)}" ry=".36" fill="#f6efe8" ${tr}/>`
+    +`<circle cx="${f2(q[0])}" cy="${f2(q[1])}" r=".3" fill="#4a2a17"/><circle cx="${f2(q[0])}" cy="${f2(q[1])}" r=".14" fill="#120a07"/><circle cx="${f2(q[0]-.1)}" cy="${f2(q[1]-.1)}" r=".07" fill="#fff"/>`
+    +`<path d="M${f2(q[0]-.72*k)} ${f2(q[1])} Q${f2(q[0])} ${f2(q[1]-.62)} ${f2(q[0]+.72*k)} ${f2(q[1])}" stroke="#1a0e09" stroke-width=".22" ${tr}/>`
+    +`<path d="M${f2(b1[0])} ${f2(b1[1])} Q${f2(b2[0])} ${f2(b2[1]-.25)} ${f2(b3[0])} ${f2(b3[1])}" stroke="#2a170f" stroke-width=".42" stroke-linecap="round"/>`}
+  const n1=pr(L3(RX*.95+.3,.4,0)),n2=pr(L3(RX+1,-1.2,0)),n3=pr(L3(RX+.35,-1.6,0)),ns=pr(L3(RX+.2,-1.5,.55*Math.sign(sd[0]||1)));
+  head+=`<path d="M${f2(n1[0])} ${f2(n1[1])} L${f2(n2[0])} ${f2(n2[1])} L${f2(n3[0])} ${f2(n3[1])}Z" fill="#c78b60"/><path d="M${f2(n1[0])} ${f2(n1[1])} L${f2(n2[0])} ${f2(n2[1])}" stroke="#a96c45" stroke-width=".25" opacity=".7"/><circle cx="${f2(ns[0])}" cy="${f2(ns[1])}" r=".18" fill="#7a4a2e" opacity=".6"/>`;
+  const lc=L3(RX+.05,-2.45,0),lq=pr(lc),lw=C.Pd(s3),lu=C.Pd(u3),pt=(a,b)=>[lq[0]+lw[0]*a+lu[0]*b,lq[1]+lw[1]*a+lu[1]*b];
+  const m=[pt(-.95,0),pt(-.4,.32),pt(0,.2),pt(.4,.32),pt(.95,0),pt(.4,-.36),pt(0,-.42),pt(-.4,-.36)];
+  head+=`<path d="${smooth(m)}" fill="#b5534a"/><path d="M${f2(pt(-.9,0)[0])} ${f2(pt(-.9,0)[1])} Q${f2(pt(0,-.08)[0])} ${f2(pt(0,-.08)[1])} ${f2(pt(.9,0)[0])} ${f2(pt(.9,0)[1])}" stroke="#7d3029" stroke-width=".16"/>`}
+ // ciocche visibili sulla calotta (danno il senso della chioma)
+ for(let j=0;j<9;j++){const lo=Math.PI*.55+Math.PI*.9*j/8;let d='',on=false;
+  for(let i=0;i<=10;i++){const la=Math.PI*.45-Math.PI*.85*i/10,dx=Math.cos(la)*Math.cos(lo),dz=Math.cos(la)*Math.sin(lo),dy=Math.sin(la),p=L3(.3+dx*RX*1.01,dy*RY*1.01,dz*RZ*1.01);
+   if(vis(p,nL(dx,dy,dz))&&!(dx>.38&&dy<.55)){const q=pr(p);d+=(on?'L':'M')+f2(q[0])+' '+f2(q[1]);on=true}else on=false}
+  if(d)head+=`<path d="${d}" stroke="#5c3522" stroke-width=".3" opacity=".75"/>`}
+ add(hp_[2],head);
+ // capelli lunghi: tre ciocche attaccate alla nuca (nel riferimento della testa) che ricadono per gravità
+ const hz=v=>{const l=Math.hypot(v[0],v[2]||0);return l<.2?null:[v[0]/l,0,(v[2]||0)/l]};
+ const back=hz(M3(fr3,-1))||hz(u3)||[-1,0,0],spread=hz(u3)||back;
+ let st=L3(-RX*.7,.2,0),en=st;
+ for(const c of[-2.2,0,2.2]){const r0=L3(-RX*.75+.3,RY*.25,c*.85);let e=A3(A3(r0,M3(back,3)),[0,18,c*.25]);
+  if(e[1]>65.2){const ex=e[1]-65.2;e=A3([e[0],65.2,e[2]],M3(spread,ex*1.1))}
+  const mc=A3(M3(A3(r0,e),.5),M3(back,2.5)),bz=t=>A3(A3(M3(r0,(1-t)**2),M3(mc,2*(1-t)*t)),M3(e,t*t)),hl=[],hr=[];
+  for(let i=0;i<=12;i++){const t=i/12,q=pr(bz(t)),n=pp(nr(sb(pr(bz(Math.min(1,t+.05))),pr(bz(Math.max(0,t-.05)))))),w=2.5*(1-t*.6)+.45*Math.sin(t*15+c);
+   hl.push(ad(q,ml(n,w)));hr.push(sb(q,ml(n,w*.85+.3*Math.cos(t*13+c))))}
+  const q0=pr(r0),q1=pr(e);let g=sh(smooth([...hl,...hr.reverse()]),grad(ad(q0,[0,0]),q1,2.5,[[0,'#140b07'],[.5,'#2c1810'],[.8,'#4f2d1c'],[1,'#2c1810']]));
+  for(const k of[-.8,.7]){let d='';for(let i=0;i<=12;i++){const t=i/12,q=pr(bz(t)),n=pp(nr(sb(pr(e),pr(r0))));const z=ad(q,ml(n,k*(1-t*.5)+.35*Math.sin(t*14+k+c)));d+=(i?'L':'M')+f2(z[0])+' '+f2(z[1])}g+=`<path d="${d}" stroke="#6b3f27" stroke-width=".28" opacity=".7"/>`}
+  add((q0[2]+q1[2])/2-.05,g);if(c===0){st=r0;en=e}}
+ const clip=L3(-RX*.85+.3,RY*.35,0);if(vis(clip,nL(-1,.3,0))){const q=pr(clip);head+='';add(hp_[2]+.01,`<ellipse cx="${f2(q[0])}" cy="${f2(q[1])}" rx="1.3" ry=".8" fill="${LEO}"/>`)}
  // bastone: tenuto con le due mani oppure appoggiato lungo la schiena
  if(x.st){let A,B;
   if(x.st==='hands'){const h1=W(P.w,Z('w')),h2=W(P.w2,Z('w2')),c=M3(A3(h1,h2),.5),d=N3(S3(h1,h2));A=A3(c,M3(d,13));B=A3(c,M3(d,-13))}
@@ -391,15 +432,16 @@ function body(P,x,yaw,pitch){
  const sc=pr([(P.hp[0]+P.n[0])/2,65.6,0]);
  const shadow=`<ellipse cx="${f2((x0+x1)/2)}" cy="${f2(sc[1])}" rx="${f2((x1-x0)/2+3)}" ry="${f2(1.3+3.2*Math.sin(pitch))}" fill="#000" opacity="${f2(.16-.06*Math.sin(pitch))}"/>`;
  parts.sort((a,b)=>a[0]-b[0]);
- return props+shadow+parts.map(p=>p[1]).join('');
+ return `<defs>${defs.join('')}</defs>`+props+shadow+parts.map(p=>p[1]).join('');
 }
 const LEOG='<defs><linearGradient id="leo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f27b5a"/><stop offset=".55" stop-color="#e2573a"/><stop offset="1" stop-color="#b23e29"/></linearGradient></defs>';
 // inquadratura: unione dei riquadri delle due pose, adattata alle proporzioni del contenitore
 const uni=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])];
 function vbox(x,yaw,pitch,R){body(POSE[x.id][1],x,yaw,pitch);const b1=body.box;body(POSE[x.id][0],x,yaw,pitch);const b=uni(b1,body.box);
  let w=Math.max(58,b[2]-b[0]),h=Math.max(30,b[3]-b[1]);const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;if(w/h<R)w=h*R;else h=w/R;return[cx-w/2,cy-h/2,w,h]}
-const fig=(x,h,move,R=2)=>{prep();const v=vbox(x,0,PITCH,R),g=body(POSE[x.id][0],x,0,PITCH);
- return `<div class="fig"><svg style="overflow:visible;aspect-ratio:${R}" viewBox="${v.map(f2).join(' ')}" width="100%" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-r="${R}"${move?` data-a="${x.id}"`:''}>${LEOG}<g class="b">${g}</g></svg></div>`};
+let GPC=0;
+const fig=(x,h,move,R=2)=>{prep();const gp='f'+(GPC++)+'_',v=vbox(x,0,PITCH,R),g=body(POSE[x.id][0],x,0,PITCH,gp);
+ return `<div class="fig"><svg style="overflow:visible;aspect-ratio:${R}" viewBox="${v.map(f2).join(' ')}" width="100%" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-gp="${gp}" data-r="${R}"${move?` data-a="${x.id}"`:''}>${LEOG}<g class="b">${g}</g></svg></div>`};
 // animazione via codice: interpola tra posa A e posa B (A → B → A) a ritmo di una ripetizione
 const mix=(A,B,k)=>{const r={};for(const p in A)r[p]=[A[p][0]+(B[p][0]-A[p][0])*k,A[p][1]+(B[p][1]-A[p][1])*k];return r};
 let last=performance.now();
@@ -412,7 +454,7 @@ const loop=now=>{const dt=Math.min(100,now-last);last=now;
   const yw=sv._yaw||0,pt=sv._pitch??PITCH,key=yw.toFixed(3)+'/'+pt.toFixed(3);
   if(sv._fk!==key){sv._fk=key;sv._tv=vbox(x,yw,pt,+sv.dataset.r||2);if(!sv._cv)sv._cv=sv._tv}
   if(sv._cv!==sv._tv){const c=sv._cv.map((v,j)=>v+(sv._tv[j]-v)*.3);sv._cv=c.every((v,j)=>Math.abs(v-sv._tv[j])<.05)?sv._tv:c;sv.setAttribute('viewBox',sv._cv.map(f2).join(' '))}
-  sv.querySelector('g.b').innerHTML=body(P,x,yw,pt);
+  sv.querySelector('g.b').innerHTML=body(P,x,yw,pt,sv.dataset.gp);
  }
  requestAnimationFrame(loop)};
 requestAnimationFrame(loop);
@@ -559,6 +601,14 @@ $('pPlay').onclick=()=>{if(!S.length)return;run?pauseAll():resumeAll()};
 $('pNext').onclick=()=>{if(i<S.length-1)load(i+1,true);else finish()};
 $('pPrev').onclick=()=>{load(Math.max(0,i-1),true)};
 $('pAgain').onclick=()=>{sayHook=mark;say(...spiega(S[i]).slice(0,-1))};
+// barra del tempo: toccandola o trascinandola si va al punto scelto
+{const tb=$('tbar');let sk=false;
+ const seek=e=>{if(!S.length)return;const r=tb.firstElementChild.getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+  const full=recov?RIPOSO:rest?restDur(S[i]):dur(S[i]);left=Math.max(1,Math.round(full*(1-f)));
+  if(!rest&&!recov){const sv=$('pPose').querySelector('svg');if(sv)sv.ph=(full-left)*1000}show()};
+ tb.addEventListener('pointerdown',e=>{sk=true;tb.classList.add('sk');try{tb.setPointerCapture(e.pointerId)}catch(_){}seek(e)});
+ tb.addEventListener('pointermove',e=>{if(sk)seek(e)});
+ for(const t of['pointerup','pointercancel'])tb.addEventListener(t,()=>{sk=false;tb.classList.remove('sk')})}
 $('pView').onclick=()=>{const sv=$('pPose').querySelector('svg');if(sv){sv._yaw=0;sv._pitch=PITCH}};
 $('pVoice').onclick=e=>{voice=!voice;e.currentTarget.setAttribute('aria-pressed',voice);e.currentTarget.querySelector('span').textContent=voice?'Voce sì':'Voce no';if(!voice){sq++;try{speechSynthesis.cancel()}catch(e){}}};
 // comandi vocali: riconoscimento di Claude (Chromium / app desktop) oppure quello del browser (Safari, Chrome)
