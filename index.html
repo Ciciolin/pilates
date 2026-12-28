@@ -210,7 +210,7 @@ svg[data-a]{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:
     <div style="--c:var(--coral)"><h3>Parlane col fisioterapista</h3><p>Con mal di schiena, fratture vertebrali passate o ossa fragili, fate vedere il programma al medico o al fisioterapista prima di iniziare, e chiedete di controllare la vostra tecnica.</p></div>
     <div style="--c:var(--blue)"><h3>Schiena protetta</h3><p>Il programma evita roll down, crunch, Cento con la testa sollevata, rotolamenti, la sega e le flessioni in avanti a schiena curva. Al loro posto usa le versioni adattate indicate dalla Royal Osteoporosis Society: cerniera d'anca, ponte a schiena dritta, gatto dolce, freccia, stella.</p></div>
     <div style="--c:var(--pink)"><h3>Mai dolore</h3><p>Fatica e calore muscolare vanno bene, dolore no. Se un movimento fa male, passa alla versione facilitata o saltalo.</p></div>
-    <div style="--c:var(--blue)"><h3>Attrezzatura</h3><p>Un tappetino spesso (almeno 1 cm), un cuscino basso o un asciugamano piegato sotto la testa, una sedia stabile vicina, abbigliamento comodo, acqua.</p></div>
+    <div style="--c:var(--blue)"><h3>Attrezzatura</h3><p>Un tappetino spesso (almeno 1 cm), un cuscino basso o un asciugamano piegato sotto la testa, una sedia stabile vicina, un bastone leggero lungo circa un metro (va bene un manico di scopa), abbigliamento comodo, acqua.</p></div>
     <div style="--c:var(--teal)"><h3>Scendere a terra</h3><p>Appoggiati alla sedia, metti un ginocchio a terra, poi l'altro, mani a terra, siediti di lato e rotola sulla schiena. Per rialzarti fai il percorso al contrario, senza fretta.</p></div>
     <div style="--c:var(--sun)"><h3>Ritmo</h3><p>Tre volte a settimana, con un giorno di riposo in mezzo. Lento è meglio: qualità prima della quantità. Se una settimana è stata dura, ripetila.</p></div>
     <div style="--c:var(--violet)"><h3>Respiro</h3><p>Non trattenere mai il fiato. Di norma: inspiri dal naso per preparare, espiri dalla bocca mentre fai lo sforzo.</p></div>
@@ -256,6 +256,12 @@ const POSE={
  cigno:[PRO,o(PRO,{h:[16,43],n:[22,49],c:[42,56],s:[25,51]})],
  cerchi:[o(SUP,{k1:[62,34],f1:[64,16]}),o(SUP,{k1:[66,34],f1:[76,20]})],
  sedia:[{h:[43,15],n:[42,22],c:[40,33],hp:[40,44],k1:[54,44],f1:[56,64],k2:[54,44],f2:[56,64],s:[42,25],e:[48,31],w:[44,34]},{h:[55,11],n:[54,18],c:[52,30],hp:[51,42],k1:[54,53],f1:[56,64],k2:[54,53],f2:[56,64],s:[54,21],e:[60,27],w:[56,30]}],
+ marcia:[o(STAND,{e:[45,31],w:[46,39]}),o(STAND,{k1:[55,43],f1:[55,56],e:[40,31],w:[38,38]})],
+ spalle:[STAND,o(STAND,{s:[43,20],e:[42,29],w:[42,38]})],
+ sopratesta:[o(STAND,{e:[46,31],w:[49,39]}),o(STAND,{e:[46,13],w:[47,4]})],
+ remata:[o(STAND,{e:[52,23],w:[60,23]}),o(STAND,{e:[38,27],w:[47,25]})],
+ equilibrio:[o(STAND,{e:[48,30],w:[46,37]}),o(STAND,{e:[48,30],w:[46,37],k1:[48,52],f1:[47,60]})],
+ bcerniera:[o(STAND,{e:[47,13],w:[41,12]}),o(STAND,{h:[58,17],n:[54,22.5],c:[44,30],hp:[40,42],k1:[46,53],k2:[49,53],s:[51.7,25.8],e:[59.4,20.2],w:[55.1,15.9]})],
  cerniera:[STAND,o(STAND,{h:[58,20],n:[53,24],c:[46,33],hp:[40,42],k1:[46,53],k2:[49,53],s:[52,26],e:[52,34],w:[52,41]})],
  respiro:[o(SUP,{e:[30,50],w:[38,55]}),o(SUP,{c:[40,53],e:[30,47],w:[38,51]})],
  bacino:[SUP,o(SUP,{c:[40,60],hp:[58,56],k1:[73,39],k2:[73,39]})],
@@ -295,8 +301,8 @@ const UA=[[0,1.95],[.3,1.9],[1,1.3]],FA=[[0,1.35],[.28,1.55],[1,.95]],HD=[[0,1.0
 const TF=[[0,1.9],[.12,3.3],[.3,5],[.45,3.5],[.62,2.9],[.85,3.5],[1,3.3]],TB=[[0,1.9],[.12,3.7],[.3,3.5],[.45,3.1],[.62,2.8],[.85,4.3],[1,3.9]];
 const TW=[[0,1.9],[.1,5.4],[.3,4.9],[.45,4.2],[.62,3.7],[.85,5],[1,4.6]];
 // seconde braccia e profondità particolari (asse z: + verso chi guarda nella vista di lato)
-const ARM2={braccio:[{},{e2:[22,28],w2:[8,25]}],stella:[{},{e2:[11,57],w2:[1,53]}],conchiglia:[{e2:[36,47],w2:[48,49]},{e2:[36,47],w2:[48,49]}],gamba:[{e2:[36,47],w2:[48,49]},{e2:[36,47],w2:[48,49]}]};
-const ZP={oscilla:[{},{k1:9,k2:5.5}],apertura:[{},{k1:10}],cerchi:[{},{f1:8}],
+const ARM2={marcia:[{},{e2:[48,30],w2:[51,37]}],bcerniera:[{e2:[40,32],w2:[39,40]},{e2:[42.6,31.6],w2:[37.1,37.5]}],braccio:[{},{e2:[22,28],w2:[8,25]}],stella:[{},{e2:[11,57],w2:[1,53]}],conchiglia:[{e2:[36,47],w2:[48,49]},{e2:[36,47],w2:[48,49]}],gamba:[{e2:[36,47],w2:[48,49]},{e2:[36,47],w2:[48,49]}]};
+const ZP={bcerniera:[{e:3,w:1,e2:-3,w2:-1},{e:3,w:1,e2:-3,w2:-1}],oscilla:[{},{k1:9,k2:5.5}],apertura:[{},{k1:10}],cerchi:[{},{f1:8}],
  stella:[{e:7,w:9,e2:-7,w2:-9,k1:5,f1:8,k2:-5,f2:-8},{e:7,w:9,e2:-7,w2:-9,k1:5,f1:8,k2:-5,f2:-8}]};
 let PREP=false;
 function prep(){if(PREP)return;PREP=true;
@@ -372,18 +378,28 @@ function body(P,x,yaw,pitch){
   const lp=pr(L3(3.9,-1.7,0));head+=`<ellipse cx="${f2(lp[0])}" cy="${f2(lp[1])}" rx=".75" ry=".42" fill="${LIP}"/>`}
  const clip=pr(L3(-3,3.7,0));if(clip[2]>=hp_[2]-1)head+=circ(clip,1.3,LEO);
  add(tor+.1+(fdep<0?-.2:0)+(hp_[2]-tor)*.5,head);
+ // bastone: tenuto con le due mani oppure appoggiato lungo la schiena
+ if(x.st){let A,B;
+  if(x.st==='hands'){const h1=W(P.w,Z('w')),h2=W(P.w2,Z('w2')),c=M3(A3(h1,h2),.5),d=N3(S3(h1,h2));A=A3(c,M3(d,13));B=A3(c,M3(d,-13))}
+  else{const dn=N3(S3(W(P.hp,0),W(P.n,0)));A=A3(L3(-5.2,2.5,0),M3(dn,-3));B=A3(A3(W(P.hp,0),M3(fr3,-4.8)),M3(dn,3))}
+  const a=pr(A),b=pr(B);add((a[2]+b[2])/2+(x.st==='back'?.03:0),sh(limb(a,b,[[0,.8],[1,.8]]),'#b98146')+sh(limb(ad(a,[-.15,-.25]),ad(b,[-.15,-.25]),[[0,.28],[1,.28]]),'#e8b880',.7))}
+ // riquadro della figura (serve a inquadrarla sempre per intero)
+ {let a=1e9,b2=1e9,c=-1e9,d=-1e9;for(const p of[W(P.h,0),W(P.n,0),W(P.hp,0),W(P.k1,Z('k1')),W(P.f1,Z('f1')),W(P.k2,Z('k2')),W(P.f2,Z('f2')),W(P.e,Z('e')),W(P.w,Z('w')),W(P.e2,Z('e2')),W(P.w2,Z('w2')),en,st].map(pr)){a=Math.min(a,p[0]);b2=Math.min(b2,p[1]);c=Math.max(c,p[0]);d=Math.max(d,p[1])}
+  body.box=[a-7,b2-7,c+7,d+3]}
  // ombra morbida sotto il corpo
  let x0=1e9,x1=-1e9;for(const p of[P.h,P.hp,P.f1,P.f2,P.w,P.k1]){const q=pr(W(p,0));x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0])}
  const sc=pr([(P.hp[0]+P.n[0])/2,65.6,0]);
  const shadow=`<ellipse cx="${f2((x0+x1)/2)}" cy="${f2(sc[1])}" rx="${f2((x1-x0)/2+3)}" ry="${f2(1.3+3.2*Math.sin(pitch))}" fill="#000" opacity="${f2(.16-.06*Math.sin(pitch))}"/>`;
  parts.sort((a,b)=>a[0]-b[0]);
- body.top=Math.min(...[P.h,P.n,P.k1,P.k2,P.w,P.w2,P.e,P.e2,P.f1,P.f2].map(p=>pr(W(p,0))[1]))-6;
  return props+shadow+parts.map(p=>p[1]).join('');
 }
 const LEOG='<defs><linearGradient id="leo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f27b5a"/><stop offset=".55" stop-color="#e2573a"/><stop offset="1" stop-color="#b23e29"/></linearGradient></defs>';
-const fig=(x,h,move)=>{prep();const A=POSE[x.id][0];
- body(POSE[x.id][1],x,0,PITCH);let y0=body.top;const g=body(A,x,0,PITCH);y0=Math.max(0,Math.min(y0,body.top,x.id==='sedia'||x.id==='cerniera'?2:99));
- return `<div class="fig"><svg style="overflow:visible" viewBox="0 ${y0.toFixed(1)} 120 ${(69-y0).toFixed(1)}" ${h?`height="${h}"`:''} width="100%" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${move?` data-a="${x.id}"`:''}>${LEOG}<g class="b">${g}</g></svg></div>`};
+// inquadratura: unione dei riquadri delle due pose, adattata alle proporzioni del contenitore
+const uni=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])];
+function vbox(x,yaw,pitch,R){body(POSE[x.id][1],x,yaw,pitch);const b1=body.box;body(POSE[x.id][0],x,yaw,pitch);const b=uni(b1,body.box);
+ let w=Math.max(58,b[2]-b[0]),h=Math.max(30,b[3]-b[1]);const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;if(w/h<R)w=h*R;else h=w/R;return[cx-w/2,cy-h/2,w,h]}
+const fig=(x,h,move,R=2)=>{prep();const v=vbox(x,0,PITCH,R),g=body(POSE[x.id][0],x,0,PITCH);
+ return `<div class="fig"><svg style="overflow:visible;aspect-ratio:${R}" viewBox="${v.map(f2).join(' ')}" width="100%" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-r="${R}"${move?` data-a="${x.id}"`:''}>${LEOG}<g class="b">${g}</g></svg></div>`};
 // animazione via codice: interpola tra posa A e posa B (A → B → A) a ritmo di una ripetizione
 const mix=(A,B,k)=>{const r={};for(const p in A)r[p]=[A[p][0]+(B[p][0]-A[p][0])*k,A[p][1]+(B[p][1]-A[p][1])*k];return r};
 let last=performance.now();
@@ -393,7 +409,10 @@ const loop=now=>{const dt=Math.min(100,now-last);last=now;
   const id=sv.dataset.a,x=E.find(e=>e.id===id),d=x.sec*1000;
   if(sv.dataset.p!=='1')sv.ph=(sv.ph||0)+dt; else sv.ph=0;
   const k=(1-Math.cos(2*Math.PI*((sv.ph||0)%d)/d))/2,P=mix(POSE[id][0],POSE[id][1],k);
-  sv.querySelector('g.b').innerHTML=body(P,x,sv._yaw||0,sv._pitch??PITCH);
+  const yw=sv._yaw||0,pt=sv._pitch??PITCH,key=yw.toFixed(3)+'/'+pt.toFixed(3);
+  if(sv._fk!==key){sv._fk=key;sv._tv=vbox(x,yw,pt,+sv.dataset.r||2);if(!sv._cv)sv._cv=sv._tv}
+  if(sv._cv!==sv._tv){const c=sv._cv.map((v,j)=>v+(sv._tv[j]-v)*.3);sv._cv=c.every((v,j)=>Math.abs(v-sv._tv[j])<.05)?sv._tv:c;sv.setAttribute('viewBox',sv._cv.map(f2).join(' '))}
+  sv.querySelector('g.b').innerHTML=body(P,x,yw,pt);
  }
  requestAnimationFrame(loop)};
 requestAnimationFrame(loop);
@@ -408,8 +427,14 @@ for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(drag)drag
 addEventListener('dblclick',e=>{const sv=e.target.closest&&e.target.closest('svg[data-a]');if(sv){sv._yaw=0;sv._pitch=PITCH}});
 // sec = secondi per ripetizione; sides = 2 se si fa per lato
 const E=[
+ {id:"marcia",n:"Marcia sul posto",p:"stand",wk:[1, 2, 3, 4],r:20,sec:2,b:"Respira con calma, senza trattenere il fiato.",s:["In piedi, piedi larghi come le anche, vicino a una sedia o a un muro per sicurezza.", "Allunga la colonna e rilassa le spalle.", "Solleva un ginocchio alla volta, a un'altezza comoda, e lascia oscillare le braccia.", "Tieni un ritmo tranquillo: serve a scaldare il corpo."],e:"Piegarsi in avanti o guardare a terra.",f:"Solleva solo i talloni, alternando.",h:"Porta le ginocchia un po' più in alto."},
+ {id:"spalle",n:"Cerchi con le spalle",p:"stand",wk:[1, 2],r:8,sec:4,b:"Inspira mentre le spalle salgono, espira mentre scendono.",s:["In piedi o seduto, braccia rilassate lungo i fianchi.", "Porta le spalle verso le orecchie.", "Poi spingile indietro e lasciale scendere, disegnando un cerchio lento.", "Fai metà dei cerchi in avanti e metà all'indietro."],e:"Muovere la testa insieme alle spalle.",f:"Cerchi più piccoli.",h:"Cerchi più ampi e più lenti."},
+ {id:"sopratesta",n:"Bastone sopra la testa",p:"stand",wk:[1, 2, 3, 4],r:8,sec:6,st:"hands",b:"Inspira mentre sollevi il bastone, espira mentre lo abbassi.",s:["In piedi, piedi larghi come le anche, il bastone tenuto con le due mani davanti alle cosce, mani un po' più larghe delle spalle.", "Attiva leggermente l'addome e tieni le costole basse.", "Inspirando solleva il bastone davanti a te fin sopra la testa, solo finché la schiena non si inarca.", "Espirando riportalo giù lentamente."],e:"Inarcare la schiena per portare il bastone più in alto.",f:"Fallo seduto e solleva il bastone fino all'altezza delle spalle.",h:"Fermati due secondi in alto, spalle lontane dalle orecchie."},
+ {id:"remata",n:"Remata con il bastone",p:"stand",wk:[2, 3, 4],r:8,sec:6,st:"hands",b:"Espira tirando, inspira allungando le braccia.",s:["In piedi, bastone tenuto davanti al petto con le braccia distese, mani larghe come le spalle.", "Schiena lunga, spalle basse.", "Espirando tira il bastone verso il petto piegando i gomiti e avvicina le scapole.", "Inspirando allunga di nuovo le braccia."],e:"Alzare le spalle o inarcare la schiena.",f:"Fallo seduto sulla sedia.",h:"Tieni le scapole unite due secondi."},
+ {id:"equilibrio",n:"Equilibrio su un piede",p:"stand",wk:[3, 4],r:3,sec:10,sides:2,b:"Respira con calma, senza trattenere il fiato.",s:["In piedi accanto a una sedia stabile o a un muro, una mano appoggiata per sicurezza.", "Allunga la colonna e attiva leggermente l'addome.", "Solleva di poco un piede da terra e resta in equilibrio per qualche secondo.", "Appoggia il piede e cambia lato."],e:"Irrigidirsi o trattenere il fiato.",f:"Solleva solo il tallone.",h:"Togli la mano dall'appoggio, restando vicino."},
+ {id:"bcerniera",n:"Cerniera d'anca con il bastone",p:"stand",wk:[2, 3, 4],r:6,sec:10,st:"back",b:"Inspira inclinandoti, espira tornando su.",s:["In piedi, appoggia il bastone lungo la schiena: deve toccare la nuca, la parte alta della schiena e l'osso sacro.", "Una mano tiene il bastone dietro il collo, l'altra dietro la parte bassa della schiena.", "Inspirando piega dalle anche e inclina il busto in avanti: il bastone resta a contatto in tutti e tre i punti.", "Scendi solo finché il contatto resta, poi espirando torna su."],e:"Staccare la testa o la parte bassa della schiena dal bastone.",f:"Inclinati pochissimo, con le ginocchia più piegate.",h:"Scendi un po' di più, sempre con i tre punti di contatto."},
  {id:"sedia",n:"Seduto e in piedi dalla sedia",p:"chair",wk:[3, 4],r:6,sec:8,b:"Inspira seduto, espira alzandoti, inspira scendendo piano.",s:["Seduto sul bordo di una sedia stabile appoggiata al muro, piedi a terra larghi come le anche, un po' indietro.", "Incrocia le braccia sul petto, oppure appoggia le mani sulle cosce.", "Espirando inclinati in avanti dalle anche con la schiena dritta e alzati spingendo con i talloni.", "Inspirando torna a sederti piano, senza lasciarti cadere."],e:"Curvare la schiena invece di inclinarsi dalle anche.",f:"Aiutati con le mani sulle cosce o sui braccioli.",h:"Scendi lentamente contando fino a quattro."},
- {id:"cerniera",n:"Cerniera d'anca al muro",p:"stand",wk:[1, 2, 3, 4],r:6,sec:10,b:"Inspira inclinandoti, espira tornando su.",s:["In piedi, schiena verso il muro con i talloni a 20–30 cm dal muro, ginocchia morbide, mani sulle cosce.", "Allunga la colonna: testa alta, come se un filo ti tirasse verso l'alto.", "Inspirando piega dalle anche: il bacino va indietro verso il muro e il busto si inclina in avanti tutto dritto, come un'asse.", "Scendi solo finché la schiena resta dritta, poi espirando torna su spingendo i piedi a terra."],e:"Arrotondare la schiena o abbassare la testa.",f:"Scendi solo di pochi centimetri.",h:"Fallo senza muro, con le mani sui fianchi."},
+ {id:"cerniera",n:"Cerniera d'anca al muro",p:"stand",wk:[1],r:6,sec:10,b:"Inspira inclinandoti, espira tornando su.",s:["In piedi, schiena verso il muro con i talloni a 20–30 cm dal muro, ginocchia morbide, mani sulle cosce.", "Allunga la colonna: testa alta, come se un filo ti tirasse verso l'alto.", "Inspirando piega dalle anche: il bacino va indietro verso il muro e il busto si inclina in avanti tutto dritto, come un'asse.", "Scendi solo finché la schiena resta dritta, poi espirando torna su spingendo i piedi a terra."],e:"Arrotondare la schiena o abbassare la testa.",f:"Scendi solo di pochi centimetri.",h:"Fallo senza muro, con le mani sui fianchi."},
  {id:"respiro",n:"Respirazione laterale",p:"sup",wk:[1, 2],r:6,sec:10,b:"Inspira dal naso in 4 tempi, espira dalla bocca in 6 tempi.",s:["Sdraiato sulla schiena, ginocchia piegate, piedi a terra larghi come le anche, cuscino basso sotto la testa.", "Mani sui lati delle costole.", "Inspirando senti le costole che si allargano nelle mani, la pancia resta tranquilla.", "Espirando le costole si richiudono e l'ombelico si avvicina dolcemente alla colonna."],e:"Alzare le spalle verso le orecchie inspirando.",f:"Fallo seduto su una sedia.",h:"Mantieni l'addome leggermente attivo anche inspirando."},
  {id:"bacino",n:"Basculamento del bacino",p:"sup",wk:[1],r:8,sec:7,b:"Espira mentre appoggi la schiena, inspira tornando.",s:["Stessa posizione di partenza, braccia lungo i fianchi.", "Espirando avvicina dolcemente la parte bassa della schiena al tappeto, il pube sale di pochissimo.", "Inspirando torna alla curva naturale: è la schiena neutra, la posizione di base di tutti gli esercizi.", "Movimento piccolo e lento: si muove solo il bacino, mai con forza."],e:"Spingere con i glutei o schiacciare forte la schiena.",f:"Riduci ancora l'ampiezza.",h:"Fermati 3 secondi tra le due posizioni, in schiena neutra."},
  {id:"tallone",n:"Scivolamento del tallone",p:"sup",wk:[1],r:6,sec:8,sides:2,b:"Espira mentre allunghi la gamba, inspira mentre la riporti.",s:["Sdraiato, ginocchia piegate, schiena neutra: né schiacciata né inarcata.", "Attiva dolcemente l'addome basso, come per avvicinare l'ombelico alla colonna.", "Espirando fai scivolare un tallone sul tappeto finché la gamba è distesa.", "Inspirando riportalo, il bacino resta fermo. Poi l'altra gamba."],e:"La schiena si inarca quando la gamba si allunga.",f:"Allunga la gamba solo a metà.",h:"Tieni il tallone sollevato di un centimetro dal tappeto."},
@@ -430,7 +455,7 @@ const E=[
  {id:"stella",n:"La stella",p:"prone",wk:[4],r:5,sec:9,sides:2,b:"Espira sollevando, inspira tornando giù.",s:["A pancia in giù, fronte sull'asciugamano, braccia allungate in avanti un po' aperte, gambe aperte come una stella.", "Attiva l'addome e allunga tutto il corpo.", "Espirando solleva di poco un braccio e la gamba opposta, allungandoli lontano.", "Inspirando riappoggiali. Alterna i lati."],e:"Sollevare troppo e inarcare la parte bassa della schiena.",f:"Solleva solo il braccio, oppure solo la gamba.",h:"Solleva anche la testa di un centimetro, sguardo a terra."},
  {id:"avanti",n:"Allungamento in avanti a schiena dritta",p:"seat",wk:[1, 2, 3, 4],r:5,sec:10,b:"Espira inclinandoti in avanti, inspira tornando su.",s:["Seduto alto su un cuscino o sul bordo di una sedia, gambe un po' aperte e piegate.", "Mani appoggiate sulle cosce, testa in linea con la schiena.", "Espirando inclinati in avanti dalle anche tenendo la schiena dritta, le mani scivolano verso le ginocchia.", "Inspirando torna seduto alto. L'allungamento si sente dietro le cosce, non nella schiena."],e:"Arrotondare la schiena per arrivare più lontano.",f:"Fallo sulla sedia e inclinati pochissimo.",h:"Gambe più distese."},
 ];
-const ord=['chair','stand','sup','bridge','side','fours','prone','seat'];
+const ord=['stand','chair','sup','bridge','side','fours','prone','seat'];
 // colore e nome di ogni posizione del corpo
 const PC={chair:'var(--sun)',stand:'var(--sun)',sup:'var(--teal)',bridge:'var(--teal)',side:'var(--violet)',fours:'var(--blue)',prone:'var(--pink)',seat:'var(--coral)'};
 const PN={chair:'Con la sedia',stand:'In piedi',sup:'Sulla schiena',bridge:'Sulla schiena',side:'Sul fianco',fours:'Carponi',prone:'A pancia in giù',seat:'Seduto'};
@@ -447,7 +472,7 @@ const dur=x=>reps(x)*x.sec*(x.sides||1);
 const dose=x=>`${reps(x)}${x.id==='respiro'?' respiri':x.id==='cento'?' cicli':' volte'}${x.sides?' per lato':''}`;
 const sess=()=>E.filter(x=>x.wk.includes(wk)).sort((a,b)=>ord.indexOf(a.p)-ord.indexOf(b.p));
 // tempo di preparazione: almeno 15 s, o quanto serve alla voce per leggere tutta la spiegazione
-const restDur=x=>Math.max(15,Math.ceil([x.n,dose(x),...x.s,x.b].join(' ').split(/\s+/).length/1.8+(x.s.length+3)*1.2)+6);
+const restDur=x=>Math.max(15,Math.ceil([x.n,dose(x),...x.s,x.b].join(' ').split(/\s+/).length/1.8+(x.s.length+3)*1.2)+10);
 const mmss=s=>Math.floor(s/60)+':'+String(Math.max(0,s%60)).padStart(2,'0');
 
 function render(){
@@ -455,9 +480,9 @@ function render(){
  const s=sess(),tot=s.reduce((a,x)=>a+dur(x)+restDur(x)+15,0);
  $('sEx').textContent=s.length;$('sMin').textContent=Math.round(tot/60);
  $('sessTitle').textContent=`Settimana ${wk} · ${WN[wk][0]}`;$('wkFocus').textContent=WN[wk][1];$('wkHero').textContent=`Settimana ${wk}: ${WN[wk][1]}`;
- $('list').innerHTML=s.map(x=>`<li class="row" style="--c:${PC[x.p]}">${fig(x,74)}<div><span class="tag">${PN[x.p]}</span>${x.wk[0]===wk&&wk>1?'<span class="tag new">nuovo</span>':''}<h3>${x.n}</h3><button data-ex="${x.id}">Vedi la scheda</button></div><span class="dose">${dose(x)}</span></li>`).join('');
+ $('list').innerHTML=s.map(x=>`<li class="row" style="--c:${PC[x.p]}">${fig(x,0,false,1.75)}<div><span class="tag">${PN[x.p]}</span>${x.st?'<span class="tag" style="--c:var(--violet)">Con il bastone</span>':''}${x.wk[0]===wk&&wk>1?'<span class="tag new">nuovo</span>':''}<h3>${x.n}</h3><button data-ex="${x.id}">Vedi la scheda</button></div><span class="dose">${dose(x)}</span></li>`).join('');
  $('filt').innerHTML=[0,1,2,3,4].map(n=>`<button aria-pressed="${n===libW}" data-f="${n}">${n?'Settimana '+n:'Tutti'}</button>`).join('');
- $('lib').innerHTML=[...E].filter(x=>!libW||x.wk.includes(libW)).sort((a,b)=>a.wk[0]-b.wk[0]).map(x=>`<article class="ex" id="ex-${x.id}" style="--c:${PC[x.p]}">${fig(x,150,true)}<span class="tag">${PN[x.p]}</span><h3>${x.n}</h3><div class="meta">Settimana ${x.wk.join(', ')} · ${dose(x)}</div><details><summary>Come si fa</summary><ol>${x.s.map(t=>`<li>${t}</li>`).join('')}</ol><dl><div><dt>Respiro</dt><dd>${x.b}</dd></div><div><dt>Errore comune</dt><dd>${x.e}</dd></div><div><dt>Più facile</dt><dd>${x.f}</dd></div><div><dt>Più impegnativo</dt><dd>${x.h}</dd></div></dl></details></article>`).join('');
+ $('lib').innerHTML=[...E].filter(x=>!libW||x.wk.includes(libW)).sort((a,b)=>a.wk[0]-b.wk[0]).map(x=>`<article class="ex" id="ex-${x.id}" style="--c:${PC[x.p]}">${fig(x,0,true,2.2)}<span class="tag">${PN[x.p]}</span>${x.st?'<span class="tag" style="--c:var(--violet)">Con il bastone</span>':''}<h3>${x.n}</h3><div class="meta">Settimana ${x.wk.join(', ')} · ${dose(x)}</div><details><summary>Come si fa</summary><ol>${x.s.map(t=>`<li>${t}</li>`).join('')}</ol><dl><div><dt>Respiro</dt><dd>${x.b}</dd></div><div><dt>Errore comune</dt><dd>${x.e}</dd></div><div><dt>Più facile</dt><dd>${x.f}</dd></div><div><dt>Più impegnativo</dt><dd>${x.h}</dd></div></dl></details></article>`).join('');
  const log=st.get('pil_log',[]);$('sN').textContent=log.length;
  $('log').innerHTML=Array.from({length:Math.max(12,log.length)},(_,i)=>log[i]?`<div class="ok">${log[i].d}<br>sett. ${log[i].w}</div>`:`<div>${i+1}</div>`).join('');
 }
@@ -501,11 +526,11 @@ function show(){
  $('pCount').textContent=`Esercizio ${i+1} di ${S.length}`;
  $('player').dataset.ph=recov?'riposo':rest?'prep':'go';
  $('pProg').innerHTML=S.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('');
- if(shown!==i){shown=i;$('pPose').innerHTML=fig(x,0,true)}
+ if(shown!==i){shown=i;$('pPose').innerHTML=fig(x,0,true,1.8)}
  const sv=$('pPose').querySelector('svg');if(sv)sv.dataset.p=run&&!recov?'':'1';
  if(recov)$('pText').innerHTML=`<div class="k">Riposo</div><h2>Respira con calma</h2><p class="d">Fra poco: ${S[i+1].n}</p><div class="br">Resta comodo, rilassa spalle e collo. Se ti serve più tempo premi Pausa.</div>`;
  else $('pText').innerHTML=`<div class="k">${rest?'Preparati: prossimo esercizio':'Esercizio in corso'}</div><h2>${x.n}</h2><p class="d">${dose(x)}</p><ol>${x.s.map((t,j)=>`<li${cur===j+1?' class="now"':''}>${t}</li>`).join('')}</ol><div class="br${cur===x.s.length+1?' now':''}"><b>Respiro.</b> ${x.b}</div>`;
- $('pTime').textContent=mmss(left);
+ $('pTime').textContent=rest&&!recov&&left>=1&&left<=3?String(left):mmss(left);
  $('ring').style.width=(100*(1-left/full)).toFixed(1)+'%';
  $('pPlay').innerHTML=run?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pausa</span>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg><span>Riprendi</span>';
 }
@@ -513,9 +538,10 @@ function load(n,withRest){i=n;rest=withRest;recov=false;left=rest?restDur(S[i]):
 function tick(){
  if(!run)return;left--;
  if(left===3&&!rest&&!recov)say('Ultime ripetizioni');
+ if(rest&&!recov&&left>=1&&left<=3)say(['','Uno','Due','Tre'][left]);
  if(left<=0){
   if(recov){recov=false;load(i+1,true);return}
-  if(rest){rest=false;cur=-1;left=dur(S[i]);say('Via! '+S[i].b);}
+  if(rest){rest=false;cur=-1;left=dur(S[i]);say('Via!',S[i].b);}
   else if(i<S.length-1){recov=true;left=RIPOSO;say('Bene, esercizio finito. Riposa e respira con calma.')}
   else{finish();return}
  }
@@ -583,7 +609,7 @@ try{window.claude&&window.claude.use('dictation').then(d=>{if(!d)return;mic=d;
  d.onPartial(({text})=>heard(text,false));d.onFinal(({text})=>heard(text,true));
  d.onState(({state})=>{if(state==='idle'&&micOn){micOn=false;handled=0;updMic('Microfono spento: tocca «Comandi vocali» per riattivarlo.')}})}).catch(()=>{})}catch(e){}
 // copertina: la ginnasta mostra a rotazione gli esercizi della settimana
-let hk=0;const hero=()=>{const s=sess(),x=s[hk%s.length];hk++;$('heroFig').innerHTML=fig(x,0,true);$('heroCap').textContent=`${x.n} · ${PN[x.p]}`};
+let hk=0;const hero=()=>{const s=sess(),x=s[hk%s.length];hk++;$('heroFig').innerHTML=fig(x,0,true,1.6);$('heroCap').textContent=`${x.n} · ${PN[x.p]}`};
 hero();setInterval(hero,9000);
 render();
 }
