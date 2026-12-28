@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Pilates base</title>
-<meta name="claude:search" content="Corso base di Pilates in quattro settimane per principianti adulti con mal di schiena, con esercizi adattati per proteggere la colonna, pensato per iPad. Si sceglie la settimana, si avvia una sessione guidata con timer, voce, comandi vocali e istruzioni passo passo, e si consultano le schede dei singoli esercizi con varianti più facili o più impegnative. Una ginnasta illustrata, con lunghi capelli scuri mossi e body corallo, mostra il movimento a ritmo di respiro. Ha un registro delle sessioni svolte e consigli di sicurezza. Design moderno e colorato: corallo, turchese e giallo, schede arrotondate, un colore per ogni posizione del corpo.">
+<meta name="claude:search" content="Corso base di Pilates in quattro settimane per principianti adulti con mal di schiena, con esercizi adattati per proteggere la colonna, pensato per iPad. Si sceglie la settimana, si avvia una sessione guidata con timer, voce, comandi vocali e istruzioni passo passo, e si consultano le schede dei singoli esercizi con varianti più facili o più impegnative. Una ginnasta illustrata in 3D, che si può ruotare con il dito, con lunghi capelli scuri mossi e body corallo, mostra il movimento a ritmo di respiro. Ha un registro delle sessioni svolte e consigli di sicurezza. Design moderno e colorato: corallo, turchese e giallo, schede arrotondate, un colore per ogni posizione del corpo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -18,13 +18,14 @@
 --coral:#ff5a4e;--teal:#10b3a3;--sun:#ffb01f;--blue:#3b7bff;--pink:#ff4f8b;--violet:#7a5cff;--sh:0 10px 30px light-dark(rgba(40,20,60,.08),rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.wrap{max-width:1160px;margin:0 auto}
-h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;font-weight:800}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:19px}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;font-weight:800}h2{font-size:clamp(25px,3.5vw,35px)}h3{font-size:17.5px}
 .lead{color:var(--mut);margin:10px 0 0;max-width:64ch}
 button{font:inherit;cursor:pointer;min-height:48px;border-radius:999px;border:0;padding:0 22px;font-weight:700;transition:transform .15s,background .2s}
 button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .fig svg{display:block}
+.row .fig,.ex .fig,.vis,.heroart .fig{overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -33,7 +34,7 @@ button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--
 <style>
 .top{background:linear-gradient(135deg,light-dark(#fff1e9,#1b1418),light-dark(#ffe9f0,#191424) 60%,light-dark(#e7fbf8,#10201f));}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.top h1{font-size:clamp(44px,7vw,68px);letter-spacing:-.02em}
+.top h1{font-size:clamp(40px,6vw,60px);letter-spacing:-.02em}
 .top h1 em{font-style:normal;color:var(--coral)}
 .weeks{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:24px;background:var(--card);padding:5px;border-radius:30px;box-shadow:var(--sh)}
 .weeks .wn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:13px;margin-right:7px}
@@ -73,15 +74,15 @@ button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--
 
 <style>
 .list{display:grid;gap:8px;margin-top:20px;padding:0;list-style:none;counter-reset:n}
-.row{--c:var(--teal);display:grid;grid-template-columns:40px 96px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 16px 8px 12px;box-shadow:var(--sh)}
+.row{--c:var(--teal);display:grid;grid-template-columns:40px 130px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 16px 8px 12px;box-shadow:var(--sh)}
 .row::before{counter-increment:n;content:counter(n);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-weight:800}
 .row .fig{background:color-mix(in srgb,var(--c) 16%,var(--card));border-radius:16px;color:var(--c)}
-.row h3{font-size:19px}.row p{margin:3px 0 0;color:var(--mut);font-size:15px}
+.row h3{font-size:17px}.row p{margin:3px 0 0;color:var(--mut);font-size:15px}
 .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:color-mix(in srgb,var(--c) 16%,transparent);color:light-dark(color-mix(in srgb,var(--c) 75%,#000),color-mix(in srgb,var(--c) 70%,#fff));margin:0 6px 4px 0}
 .dose{font-weight:800;white-space:nowrap;font-size:16px;background:var(--soft);border-radius:999px;padding:8px 14px}
 .new{background:var(--coral);color:#fff}
 .row button{background:none;color:var(--blue);padding:0 4px;min-height:34px;font-size:15px}
-@media(max-width:700px){.row{grid-template-columns:40px 84px minmax(0,1fr)}.row .dose{grid-column:3;justify-self:start}}
+@media(max-width:700px){.row{grid-template-columns:36px 100px minmax(0,1fr)}.row .dose{grid-column:3;justify-self:start}}
 </style>
 <section class="band" data-view="oggi"><div class="wrap">
   <h2 id="sessTitle">La sessione di oggi</h2>
@@ -107,30 +108,33 @@ button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--
 .dots i.d{background:color-mix(in srgb,var(--ph) 45%,var(--line))}.dots i.c{background:var(--ph)}
 .heard{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--mut);min-height:22px}
 .heard b{color:var(--ink)}.heard .hit{color:var(--coral);font-weight:800}
-.pmain{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;overflow:auto}
-.vis{border-radius:36px;background:linear-gradient(160deg,color-mix(in srgb,var(--ph) 22%,var(--card)),color-mix(in srgb,var(--ph) 8%,var(--card)));padding:clamp(10px,2vw,24px);transition:background .5s}
-.pfig{position:relative;aspect-ratio:1;max-height:60vh;margin:auto;width:100%;max-width:480px}
-.pfig svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.pfig .pose{position:absolute;left:5%;right:5%;top:13%;height:52%;display:grid;place-items:center;color:var(--ink)}
-.pfig .pose svg{width:100%;height:auto}
-.time{position:absolute;left:0;right:0;bottom:15%;text-align:center;font-size:clamp(40px,6.5vw,64px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pmain{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(14px,2.5vw,32px);align-items:center;overflow:auto}
+.vis{border-radius:32px;background:linear-gradient(160deg,color-mix(in srgb,var(--ph) 22%,var(--card)),color-mix(in srgb,var(--ph) 8%,var(--card)));padding:clamp(10px,1.6vw,20px) clamp(6px,1vw,12px);transition:background .5s}
+.pfig{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.pfig .pose{width:100%;color:var(--ink)}
+.pfig .pose svg{width:100%;height:auto;max-height:50vh}
+.tbar{width:78%;height:8px;border-radius:8px;background:color-mix(in srgb,var(--ph) 20%,transparent);overflow:hidden}.tbar i{display:block;height:100%;width:0;background:var(--ph);border-radius:8px;transition:width .9s linear}
+.time{font-size:clamp(34px,5vw,52px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
+.hint{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--mut);text-align:center}
+.hint button{min-height:38px;font-size:14px;padding:0 14px;background:var(--card);color:var(--ink)}
+svg[data-a]{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}svg[data-a].drag{cursor:grabbing}.player svg[data-a]{touch-action:none}
 .ptext .k{display:inline-block;background:var(--ph);color:light-dark(#fff,#111);font-weight:800;font-size:15px;border-radius:999px;padding:5px 14px}
 .player[data-ph=riposo] .ptext .k{color:#3a2600}
-.ptext h2{font-size:clamp(30px,4vw,44px);margin:10px 0 8px;letter-spacing:-.02em}
-.ptext .d{display:inline-block;font-size:18px;font-weight:800;margin:0 0 14px;background:var(--soft);border-radius:999px;padding:6px 14px}
-.ptext ol{margin:0;padding:0;list-style:none;display:grid;gap:4px;counter-reset:s;font-size:17.5px}
-.ptext li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;padding:7px 12px;border-radius:18px;transition:background .3s}
-.ptext li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);font-weight:800;font-size:16px}
+.ptext h2{font-size:clamp(26px,3.4vw,38px);margin:10px 0 8px;letter-spacing:-.02em}
+.ptext .d{display:inline-block;font-size:16px;font-weight:800;margin:0 0 14px;background:var(--soft);border-radius:999px;padding:6px 14px}
+.ptext ol{margin:0;padding:0;list-style:none;display:grid;gap:4px;counter-reset:s;font-size:16px}
+.ptext li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;padding:6px 10px;border-radius:18px;transition:background .3s}
+.ptext li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);font-weight:800;font-size:14px}
 .ptext li.now{background:color-mix(in srgb,var(--ph) 16%,transparent)}
 .ptext li.now::before{background:var(--ph);color:#fff}
-.ptext .br{background:var(--soft);border-radius:20px;padding:12px 16px;margin-top:10px;font-size:17px;border:2px solid transparent}
+.ptext .br{background:var(--soft);border-radius:18px;padding:10px 14px;margin-top:8px;font-size:15px;border:2px solid transparent}
 .ptext .br b{color:var(--blue)}.ptext .br.now{border-color:var(--ph)}
 .ctrl{display:flex;gap:16px;justify-content:center;align-items:center}
 .ctrl button{display:inline-flex;align-items:center;gap:10px;min-height:60px;font-size:18px;background:var(--soft);color:var(--ink);padding:0 24px}
 .ctrl button svg{width:22px;height:22px}
 .ctrl .play{background:var(--ph);color:#fff;min-height:72px;min-width:200px;font-size:21px;justify-content:center;box-shadow:0 12px 28px color-mix(in srgb,var(--ph) 40%,transparent)}
 .player[data-ph=riposo] .ctrl .play{color:#3a2600}
-@media(max-width:760px),(orientation:portrait) and (max-width:900px){.pmain{grid-template-columns:minmax(0,1fr)}.pfig{max-height:36vh;max-width:340px}}
+@media(max-width:760px),(orientation:portrait) and (max-width:900px){.pmain{grid-template-columns:minmax(0,1fr)}.pfig .pose svg{max-height:34vh}}
 @media(max-width:560px){.tools2 button span{display:none}.ctrl button span{display:none}.ctrl .play span{display:inline}}
 </style>
 <div class="player" id="player" role="dialog" aria-label="Sessione guidata">
@@ -147,9 +151,10 @@ button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--
   <div class="heard"><span id="pHeard"></span><span id="pHelp" hidden>Di': <b>stop</b> · <b>vai</b> · <b>avanti</b> · <b>indietro</b> · <b>ripeti</b> · <b>silenzio</b> · <b>voce</b> · <b>esci</b></span></div>
   <div class="pmain">
     <div class="vis"><div class="pfig">
-      <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="color-mix(in srgb,var(--ph) 22%,transparent)" stroke-width="3.5"/><circle id="ring" cx="50" cy="50" r="46" fill="none" stroke="var(--ph)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0"/></svg>
       <div class="pose" id="pPose"></div>
       <div class="time" id="pTime">0:00</div>
+      <div class="tbar"><i id="ring"></i></div>
+      <div class="hint"><span>Trascina la figura per girarla, in su e in giù per vederla dall'alto</span><button id="pView">Vista di lato</button></div>
     </div></div>
     <div class="ptext" id="pText"></div>
   </div>
@@ -164,7 +169,7 @@ button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--
 .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px;margin-top:24px}
 .ex{--c:var(--teal);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:14px 18px 18px;scroll-margin-top:20px;box-shadow:var(--sh)}
 .ex .fig{background:color-mix(in srgb,var(--c) 16%,var(--card));border-radius:20px;margin:0 -4px 14px}
-.ex ol{padding-left:1.3em;margin:10px 0}.ex li{margin:5px 0}.ex li::marker{color:var(--c);font-weight:800}
+.ex ol{padding-left:1.3em;margin:10px 0;font-size:15px}.ex li{margin:5px 0}.ex li::marker{color:var(--c);font-weight:800}
 .ex dl{margin:12px 0 0;font-size:15px;display:grid;gap:8px}.ex dl div{background:var(--soft);border-radius:14px;padding:8px 12px}.ex dt{font-weight:800}.ex dd{margin:0;color:var(--mut)}
 .ex .meta{color:var(--mut);font-size:14px;margin-top:6px}
 .ex details{margin-top:10px}.ex summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--soft);font-weight:700;font-size:15px}
@@ -174,7 +179,7 @@ button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--
 </style>
 <section class="band" data-view="esercizi"><div class="wrap">
   <h2>Schede degli esercizi</h2>
-  <p class="lead">Ogni scheda dice come si fa, come respirare, l'errore più comune e come renderlo più facile o più impegnativo. Il colore indica la posizione del corpo.</p>
+  <p class="lead">Ogni scheda dice come si fa, come respirare, l'errore più comune e come renderlo più facile o più impegnativo. Il colore indica la posizione del corpo. Trascina una figura con il dito per girarla e vedere meglio il movimento.</p>
   <div class="filt" id="filt"></div>
   <div class="lib" id="lib"></div>
 </div></section>
@@ -265,78 +270,142 @@ const POSE={
  avanti:[o(SEAT,{e:[42,34],w:[52,40]}),o(SEAT,{h:[50,15],n:[46,22],c:[41,38],s:[45,25],e:[54,35],w:[64,42]})],
 };
 const pth=p=>`M${p.n} Q${p.c} ${p.hp} L${p.k1} L${p.f1} M${p.hp} L${p.k2} L${p.f2} M${p.s} L${p.e} L${p.w}`;
-// ginnasta illustrata: sagome anatomiche calcolate dalle articolazioni della posa
-const SK='#c88b60',SKD='#a36a44',SKL='#dba27a',HAIR='#22130d',HAIRL='#4b2a1c',LEO='#e2573a',LEOD='#b8402a',LIP='#a8463a';
-const V=(x,y)=>[x,y],ad=(a,b)=>[a[0]+b[0],a[1]+b[1]],sb=(a,b)=>[a[0]-b[0],a[1]-b[1]],ml=(a,k)=>[a[0]*k,a[1]*k];
+// ginnasta illustrata in 3D: le articolazioni hanno una profondità (z) e la figura si può ruotare
+const SK='#c88b60',SKD='#9f6842',SKL='#e6b48c',HAIR='#22130d',HAIRL='#5a3322',LEO='#e2573a',LIP='#b04a3c';
+const ad=(a,b)=>[a[0]+b[0],a[1]+b[1]],sb=(a,b)=>[a[0]-b[0],a[1]-b[1]],ml=(a,k)=>[a[0]*k,a[1]*k];
 const nr=a=>{const l=Math.hypot(a[0],a[1])||1;return[a[0]/l,a[1]/l]},pp=a=>[-a[1],a[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1];
-const DOWN=['fours','prone'];
-let PTS=[];
+const A3=(a,b)=>[a[0]+b[0],a[1]+b[1],(a[2]||0)+(b[2]||0)],S3=(a,b)=>[a[0]-b[0],a[1]-b[1],(a[2]||0)-(b[2]||0)],M3=(a,k)=>[a[0]*k,a[1]*k,(a[2]||0)*k];
+const N3=a=>{const l=Math.hypot(a[0],a[1],a[2]||0)||1;return[a[0]/l,a[1]/l,(a[2]||0)/l]};
+const DOWN=['fours','prone'],PITCH=.22;
+const f2=v=>v.toFixed(2);
 // curva morbida (Catmull-Rom) chiusa attraverso i punti
-function smooth(p){const n=p.length,f=v=>v.toFixed(2);let d=`M${f(p[0][0])} ${f(p[0][1])}`;
+function smooth(p){const n=p.length;let d=`M${f2(p[0][0])} ${f2(p[0][1])}`;
  for(let i=0;i<n;i++){const p0=p[(i-1+n)%n],p1=p[i],p2=p[(i+1)%n],p3=p[(i+2)%n];
-  d+=` C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}
- PTS.push(...p);return d+'Z'}
+  d+=` C${f2(p1[0]+(p2[0]-p0[0])/6)} ${f2(p1[1]+(p2[1]-p0[1])/6)} ${f2(p2[0]-(p3[0]-p1[0])/6)} ${f2(p2[1]-(p3[1]-p1[1])/6)} ${f2(p2[0])} ${f2(p2[1])}`}
+ return d+'Z'}
 const prof=(P,t)=>{for(let i=1;i<P.length;i++)if(t<=P[i][0]){const[a,wa]=P[i-1],[b,wb]=P[i];return wa+(wb-wa)*(t-a)/(b-a)}return P[P.length-1][1]};
-// segmento di arto affusolato da a a b con profilo [t, mezza larghezza]
+// segmento di arto affusolato (già proiettato in 2D) con profilo [t, mezza larghezza]
 function limb(a,b,P){const d=sb(b,a),L=Math.hypot(d[0],d[1])||1,u=ml(d,1/L),n=pp(u),l=[],r=[];
  for(let i=0;i<=8;i++){const t=i/8,c=ad(a,ml(d,t)),w=prof(P,t);l.push(ad(c,ml(n,w)));r.push(sb(c,ml(n,w)))}
  const we=prof(P,1),w0=prof(P,0);return smooth([...l,ad(b,ml(u,we*.85)),...r.reverse(),sb(a,ml(u,w0*.85))])}
-const sh=(d,c)=>`<path d="${d}" fill="${c}"/>`;
-const TH=[[0,3.9],[.35,3.4],[1,2.1]],SH=[[0,2.1],[.28,2.5],[.85,1.35],[1,1.25]],FT=[[0,1.45],[.35,1.35],[1,.8]];
-const UA=[[0,1.95],[.35,1.85],[1,1.3]],FA=[[0,1.35],[.3,1.5],[1,.95]],HD=[[0,1.05],[.5,1.25],[1,.6]];
+const sh=(d,c,o)=>`<path d="${d}" fill="${c}"${o?` opacity="${o}"`:''}/>`;
+const TH=[[0,3.9],[.35,3.4],[.8,2.3],[1,2.1]],SH=[[0,2.1],[.28,2.55],[.85,1.35],[1,1.25]],FT=[[0,1.45],[.35,1.35],[1,.8]];
+const UA=[[0,1.95],[.3,1.9],[1,1.3]],FA=[[0,1.35],[.28,1.55],[1,.95]],HD=[[0,1.05],[.5,1.25],[1,.6]];
+// busto: davanti (petto), dietro (schiena) e mezza larghezza (spalle, vita, fianchi)
 const TF=[[0,1.9],[.12,3.3],[.3,5],[.45,3.5],[.62,2.9],[.85,3.5],[1,3.3]],TB=[[0,1.9],[.12,3.7],[.3,3.5],[.45,3.1],[.62,2.8],[.85,4.3],[1,3.9]];
-function leg(hp,k,f,fr,col){const s=nr(sb(f,k));let fd;
- if(f[1]>=56){const dx=f[0]-hp[0];fd=[Math.abs(dx)<6?(Math.sign(fr[0])||1):Math.sign(dx),0]}   // piede appoggiato: parallelo al pavimento
- else{fd=Math.abs(s[1])<.5?s:[s[1],-s[0]];if(Math.abs(s[1])>=.5&&dt(fd,fr)<0)fd=ml(fd,-1)}
- return sh(limb(hp,k,TH),col)+sh(limb(k,f,SH),col)+sh(limb(sb(f,ml(fd,1.1)),ad(f,ml(fd,5.6)),FT),col)}
-function body(P,down){PTS=[];
+const TW=[[0,1.9],[.1,5.4],[.3,4.9],[.45,4.2],[.62,3.7],[.85,5],[1,4.6]];
+// seconde braccia e profondità particolari (asse z: + verso chi guarda nella vista di lato)
+const ARM2={braccio:[{},{e2:[22,28],w2:[8,25]}],stella:[{},{e2:[11,57],w2:[1,53]}],conchiglia:[{e2:[36,47],w2:[48,49]},{e2:[36,47],w2:[48,49]}],gamba:[{e2:[36,47],w2:[48,49]},{e2:[36,47],w2:[48,49]}]};
+const ZP={oscilla:[{},{k1:9,k2:5.5}],apertura:[{},{k1:10}],cerchi:[{},{f1:8}],
+ stella:[{e:7,w:9,e2:-7,w2:-9,k1:5,f1:8,k2:-5,f2:-8},{e:7,w:9,e2:-7,w2:-9,k1:5,f1:8,k2:-5,f2:-8}]};
+let PREP=false;
+function prep(){if(PREP)return;PREP=true;
+ for(const id in POSE){const x=E.find(e=>e.id===id),side=x&&x.p==='side';
+  POSE[id]=POSE[id].map((p,i)=>{const q={...p,s2:p.s,e2:p.e,w2:p.w,...(ARM2[id]?.[i]||{})};
+   const zd=side?{h1:0,h2:0,s1:0,s2:3,k1:0,f1:0,k2:0,f2:0,e:0,w:0,e2:3,w2:3}:{h1:2.4,h2:-2.4,s1:4.2,s2:-4.2,k1:2.4,f1:2.4,k2:-2.4,f2:-2.4,e:4.2,w:4.2,e2:-4.2,w2:-4.2};
+   const zo=ZP[id]?.[i]||{};for(const k in zd)q['z'+k]=[zo[k]??zd[k],0];return q})}}
+// proiezione: rotazione attorno all'asse verticale (yaw) e inclinazione dall'alto (pitch)
+function cam(yaw,pitch){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const P=p=>{const x=p[0]-60,z=p[2]||0,X=x*cy+z*sy,D=-x*sy+z*cy,Y=p[1]-45;return[60+X,45+Y*cp+D*sp,D*cp-Y*sp]};
+ const Pd=v=>{const X=v[0]*cy+(v[2]||0)*sy,D=-v[0]*sy+(v[2]||0)*cy;return[X,v[1]*cp+D*sp]};return{P,Pd}}
+function body(P,x,yaw,pitch){
+ const down=DOWN.includes(x.p),Z=k=>P['z'+k]?P['z'+k][0]:0;
  const u=nr(sb(P.h,P.n)),fr=down?[u[1],-u[0]]:[-u[1],u[0]];        // u: su della testa, fr: davanti (viso)
- const L=(x,y)=>ad(ad(P.h,ml(fr,x)),ml(u,y));                      // coordinate locali della testa
- // busto: lungo la curva della colonna n→c→hp, petto dal lato del viso
  const Q=t=>ad(ad(ml(P.n,(1-t)**2),ml(P.c,2*(1-t)*t)),ml(P.hp,t*t)),Qd=t=>ad(ml(sb(P.c,P.n),2*(1-t)),ml(sb(P.hp,P.c),2*t));
- const sg=Math.sign(dt(pp(nr(Qd(.15))),fr))||1,F=[],B=[];
- for(let i=0;i<=12;i++){const t=.06+.94*i/12,c=Q(t),n=ml(pp(nr(Qd(t))),sg);F.push(ad(c,ml(n,prof(TF,t))));B.push(sb(c,ml(n,prof(TB,t))))}
- const torso=smooth([...F,ad(P.hp,ml(nr(Qd(1)),3.2)),...B.reverse(),sb(Q(.06),ml(nr(Qd(.06)),1.2))]);
- // capelli lunghi: nastro mosso che scende per gravità dalla nuca
- const st=L(-3.6,.6);let en=ad(st,[-3,17]);if(en[1]>66){en=[en[0]-(en[1]-66)*1.1,66]}
- const mc=ad(ml(ad(st,en),.5),[3.5,0]),hl=[],hr=[];
- for(let i=0;i<=10;i++){const t=i/10,c=ad(ad(ml(st,(1-t)**2),ml(mc,2*(1-t)*t)),ml(en,t*t)),tg=nr(ad(ml(sb(mc,st),2*(1-t)),ml(sb(en,mc),2*t))),n=pp(tg),w=3.4*(1-t*.55)+.7*Math.sin(t*14);
+ const sg=Math.sign(dt(pp(nr(Qd(.15))),fr))||1;
+ // appoggio a terra: il punto più basso del corpo tocca il pavimento (y = 65.4)
+ let mx=-1e9;const lo=(p,r)=>{if(p[1]+r>mx)mx=p[1]+r};
+ for(let t=.1;t<=1;t+=.1){const n=pp(nr(Qd(t))),c=Q(t);lo(ad(c,ml(n,prof(TF,t)*sg)),0);lo(sb(c,ml(n,prof(TB,t)*sg)),0)}
+ lo(P.hp,3.6);lo(P.k1,2.2);lo(P.k2,2.2);lo(P.f1,1.6);lo(P.f2,1.6);lo(P.w,1.1);lo(P.w2,1.1);lo(P.e,1.4);lo(P.e2,1.4);lo(P.h,4.9);
+ const dy=65.4-mx,W=(p,z)=>[p[0],p[1]+dy,z||0];
+ const C=cam(yaw,pitch),pr=p=>C.P(p),parts=[];
+ const add=(d,svg)=>parts.push([d,svg]);
+ // tappetino in prospettiva, ombra e oggetti (muro, sedia)
+ const quad=(pts,st)=>`<path d="M${pts.map(p=>{const q=pr(p);return f2(q[0])+' '+f2(q[1])}).join(' L')}Z" ${st}/>`;
+ let props=quad([[8,65.6,-9],[112,65.6,-9],[112,65.6,9],[8,65.6,9]],'fill="currentColor" opacity=".10"');
+ if(x.id==='cerniera')props+=quad([[35,4,-11],[35,65.6,-11],[35,65.6,11],[35,4,11]],'fill="currentColor" opacity=".08" stroke="currentColor" stroke-opacity=".35" stroke-width=".8"');
+ if(x.id==='sedia'){const L=(a,b)=>{const p=pr(a),q=pr(b);return`<path d="M${f2(p[0])} ${f2(p[1])}L${f2(q[0])} ${f2(q[1])}" stroke="currentColor" stroke-opacity=".5" stroke-width="1.6"/>`};
+  props+=quad([[28,20,-7],[28,46,-7],[28,46,7],[28,20,7]],'fill="currentColor" opacity=".14"')+quad([[28,46,-7],[45,46,-7],[45,46,7],[28,46,7]],'fill="currentColor" opacity=".25"');
+  for(const xx of[28.6,44.4])for(const zz of[-6.4,6.4])props+=L([xx,46,zz],[xx,65.6,zz])}
+ // gambe (con piede orientato) e braccia
+ const legZ=(k,f,zk,zf,zh)=>{const hp=W(P.hp,zh),K=W(k,zk),F=W(f,zf),s=nr(sb(f,k));let fd;
+  if(f[1]>=56){const dx=f[0]-P.hp[0];fd=[Math.abs(dx)<6?(Math.sign(fr[0])||1):Math.sign(dx),0]}
+  else{fd=Math.abs(s[1])<.5?s:[s[1],-s[0]];if(Math.abs(s[1])>=.5&&dt(fd,fr)<0)fd=ml(fd,-1)}
+  const he=A3(F,[-fd[0]*1.1,-fd[1]*1.1,0]),to=A3(F,[fd[0]*5.6,fd[1]*5.6,0]);
+  const [a,b,c,d,e]=[hp,K,F,he,to].map(pr),dep=(a[2]+b[2]+c[2])/3;
+  return[dep,[[a,b,TH],[b,c,SH],[d,e,FT]]]};
+ const armZ=(s,e,w,zs,ze,zw)=>{const S=W(s,zs),Ee=W(e,ze),Ww=W(w,zw),hd=N3(S3(Ww,Ee)),Hh=A3(Ww,M3(hd,3.3));
+  const [a,b,c,d]=[S,Ee,Ww,Hh].map(pr);return[(a[2]+b[2]+c[2])/3,[[a,b,UA],[b,c,FA],[c,d,HD]]]};
+ const limbs=[legZ(P.k1,P.f1,Z('k1'),Z('f1'),Z('h1')),legZ(P.k2,P.f2,Z('k2'),Z('f2'),Z('h2')),armZ(P.s,P.e,P.w,Z('s1'),Z('e'),Z('w')),armZ(P.s2,P.e2,P.w2,Z('s2'),Z('e2'),Z('w2'))];
+ const tor=pr(W(Q(.5),0))[2];
+ for(const[d,segs]of limbs){const near=d>=tor-.01,col=near?SK:SKD;let g='';
+  for(const[a,b,p]of segs){g+=sh(limb(a,b,p),col);if(near)g+=sh(limb(ad(a,[-.3,-.45]),ad(b,[-.3,-.45]),p.map(([t,w])=>[t,w*.38])),SKL,.38)}
+  add(d,g)}
+ // busto: sezione ellittica (profondità petto/schiena × larghezza) vista dalla camera
+ const F=[],B=[],Zd=C.Pd([0,0,1]);
+ for(let i=0;i<=14;i++){const t=.06+.94*i/14,c=pr(W(Q(t),0)),c2=pr(W(Q(Math.min(1,t+.02)),0)),c0=pr(W(Q(Math.max(0,t-.02)),0));
+  const n2=pp(nr(sb(c2,c0))),nw=ml(pp(nr(Qd(t))),sg),a=dt(C.Pd([nw[0],nw[1],0]),n2),bb=dt(Zd,n2),w=prof(TW,t);
+  const fF=Math.hypot(prof(TF,t)*a,w*bb),fB=Math.hypot(prof(TB,t)*a,w*bb);
+  F.push(ad(c,ml(n2,a>=0?fF:fB)));B.push(sb(c,ml(n2,a>=0?fB:fF)))}
+ const hpP=pr(W(P.hp,0)),end=nr(sb(hpP,pr(W(Q(.9),0))));
+ add(tor,sh(smooth([...F,ad(hpP,ml(end,3)),...B.reverse()]),'url(#leo)'));
+ // testa: direzione del viso in 3D, capelli, occhi visibili solo dal lato giusto
+ const H=W(P.h,0),fr3=[fr[0],fr[1],0],u3=[u[0],u[1],0],L3=(a,b,c)=>A3(A3(A3(H,M3(fr3,a)),M3(u3,b)),[0,0,c]);
+ const hp_=pr(H),facing=C.Pd(fr3),fdep=(()=>{const p=pr(A3(H,fr3));return p[2]-hp_[2]})();
+ const neckA=pr(W(Q(.02),0)),neckB=pr(L3(-.2,-2.4,0));
+ add(tor+.05,sh(limb(neckA,neckB,[[0,1.9],[1,1.6]]),SK));
+ // capelli lunghi: dalla nuca scendono per gravità
+ const st=L3(-3.6,.6,0);let en=A3(st,[-3,17,0]);if(en[1]>65.4){en=[en[0]-(en[1]-65.4)*1.1,65.4,en[2]]}
+ const mc=A3(M3(A3(st,en),.5),[3.5,0,0]),hl=[],hr=[];
+ const bez=t=>A3(A3(M3(st,(1-t)**2),M3(mc,2*(1-t)*t)),M3(en,t*t));
+ for(let i=0;i<=10;i++){const t=i/10,c=pr(bez(t)),tg=nr(sb(pr(bez(Math.min(1,t+.05))),pr(bez(Math.max(0,t-.05))))),n=pp(tg),w=3.4*(1-t*.55)+.7*Math.sin(t*14);
   hl.push(ad(c,ml(n,w)));hr.push(sb(c,ml(n,w*.8+.4*Math.cos(t*12))))}
- const tail=smooth([...hl,ad(en,[0,.8]),...hr.reverse()]);PTS=[];   // i capelli non contano per l'appoggio a terra
- const strand=k=>{let d='';for(let i=0;i<=10;i++){const t=i/10,c=ad(ad(ml(st,(1-t)**2),ml(mc,2*(1-t)*t)),ml(en,t*t)),n=pp(nr(sb(en,st)));const q=ad(c,ml(n,k*(1-t*.5)+.5*Math.sin(t*13+k)));d+=(i?'L':'M')+q[0].toFixed(2)+' '+q[1].toFixed(2)}return `<path d="${d}" stroke="${HAIRL}" stroke-width=".45" fill="none" opacity=".8"/>`};
- // testa di profilo e capigliatura
- const face=smooth([[-2.1,-4.3],[-4,-.6],[-3.3,3.4],[-.6,4.9],[2.6,3.9],[3.7,1.6],[3.6,.7],[4.7,-.5],[3.8,-1.05],[4.05,-1.6],[3.7,-2.2],[3.6,-3.2],[2,-4.4],[1.2,-4.2]].map(p=>L(...p)));
- const cap=smooth([[3.3,3.3],[1.4,5.2],[-1.8,5.3],[-4.4,2.6],[-4.8,-1.2],[-3.9,-4.6],[-2.3,-2.8],[-1.5,.4],[.6,2.7],[2.4,2.9]].map(p=>L(...p)));
- const eye=L(2.55,.55),brow=[L(1.8,1.6),L(2.8,1.95),L(3.55,1.55)],lip=L(3.9,-1.6),neck=limb(Q(.02),L(-.2,-2.4),[[0,1.9],[1,1.55]]);
- const so=P.s,el=P.e,wr=P.w,hd=nr(sb(wr,el));
- const out=sh(tail,HAIR)+strand(-1.2)+strand(.9)
-  +leg(P.hp,P.k2,P.f2,fr,SKD)
-  +sh(neck,SK)+sh(torso,'url(#leo)')
-  +leg(P.hp,P.k1,P.f1,fr,SK)
-  +sh(limb(so,el,UA),SK)+sh(limb(el,wr,FA),SK)+sh(limb(wr,ad(wr,ml(hd,3.3)),HD),SK)
-  +sh(face,SK)+sh(cap,HAIR)
-  +`<ellipse cx="${eye[0].toFixed(2)}" cy="${eye[1].toFixed(2)}" rx=".55" ry=".4" fill="#1b0f0b"/><path d="M${brow.map(p=>p.map(v=>v.toFixed(2)).join(' ')).join(' L')}" stroke="${HAIR}" stroke-width=".5" fill="none"/><circle cx="${lip[0].toFixed(2)}" cy="${lip[1].toFixed(2)}" r=".5" fill="${LIP}"/>`
-  +`<circle r="1.3" fill="${LEO}" cx="${L(-3.2,3.6)[0].toFixed(2)}" cy="${L(-3.2,3.6)[1].toFixed(2)}"/>`;
- // appoggia la figura al pavimento e disegna l'ombra
- let mx=-1e9,x0=1e9,x1=-1e9;for(const p of PTS){if(p[1]>mx)mx=p[1];if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0]}
- const dy=(65-mx).toFixed(2);
- return `<ellipse cx="${((x0+x1)/2).toFixed(1)}" cy="65.6" rx="${((x1-x0)/2+2).toFixed(1)}" ry="1.6" fill="#000" opacity=".18"/><g transform="translate(0 ${dy})">${out}</g>`;
+ let hair=sh(smooth([...hl,...hr.reverse()]),HAIR);
+ for(const k of[-1.1,.9]){let d='';for(let i=0;i<=10;i++){const t=i/10,c=pr(bez(t)),n=pp(nr(sb(pr(en),pr(st))));const q=ad(c,ml(n,k*(1-t*.5)+.5*Math.sin(t*13+k)));d+=(i?'L':'M')+f2(q[0])+' '+f2(q[1])}hair+=`<path d="${d}" stroke="${HAIRL}" stroke-width=".45" fill="none" opacity=".8"/>`}
+ add(pr(st)[2]-.6,hair);
+ const back=pr(L3(-1.3,.5,0)),front=pr(L3(.8,0,0)),circ=(p,r,c)=>`<circle cx="${f2(p[0])}" cy="${f2(p[1])}" r="${r}" fill="${c}"/>`;
+ let head=fdep>=0?circ(back,5.3,HAIR)+circ(front,4.6,SK):circ(front,4.6,SK)+circ(back,5.3,HAIR);
+ if(fdep>-.3){
+  const nose=[L3(3.6,1,0),L3(5,-.5,0),L3(3.7,-1.1,0)].map(pr);head+=`<path d="M${nose.map(p=>f2(p[0])+' '+f2(p[1])).join(' L')}Z" fill="${SK}"/>`;
+  for(const s of[-1.6,1.6]){const e=pr(L3(3.1,.6,s));if(e[2]>=hp_[2]-.2){const b1=pr(L3(2.6,1.8,s*.5)),b2=pr(L3(3.3,1.7,s*1.35));
+   head+=`<ellipse cx="${f2(e[0])}" cy="${f2(e[1])}" rx=".55" ry=".42" fill="#1b0f0b"/><path d="M${f2(b1[0])} ${f2(b1[1])}L${f2(b2[0])} ${f2(b2[1])}" stroke="${HAIR}" stroke-width=".5"/>`}}
+  const lp=pr(L3(3.9,-1.7,0));head+=`<ellipse cx="${f2(lp[0])}" cy="${f2(lp[1])}" rx=".75" ry=".42" fill="${LIP}"/>`}
+ const clip=pr(L3(-3,3.7,0));if(clip[2]>=hp_[2]-1)head+=circ(clip,1.3,LEO);
+ add(tor+.1+(fdep<0?-.2:0)+(hp_[2]-tor)*.5,head);
+ // ombra morbida sotto il corpo
+ let x0=1e9,x1=-1e9;for(const p of[P.h,P.hp,P.f1,P.f2,P.w,P.k1]){const q=pr(W(p,0));x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0])}
+ const sc=pr([(P.hp[0]+P.n[0])/2,65.6,0]);
+ const shadow=`<ellipse cx="${f2((x0+x1)/2)}" cy="${f2(sc[1])}" rx="${f2((x1-x0)/2+3)}" ry="${f2(1.3+3.2*Math.sin(pitch))}" fill="#000" opacity="${f2(.16-.06*Math.sin(pitch))}"/>`;
+ parts.sort((a,b)=>a[0]-b[0]);
+ body.top=Math.min(...[P.h,P.n,P.k1,P.k2,P.w,P.w2,P.e,P.e2,P.f1,P.f2].map(p=>pr(W(p,0))[1]))-6;
+ return props+shadow+parts.map(p=>p[1]).join('');
 }
-const fig=(x,h,move)=>{const A=POSE[x.id][0];
- return `<div class="fig"><svg viewBox="0 0 120 70" ${h?`height="${h}"`:''} width="100%" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${move?` data-a="${x.id}"`:''}><defs><linearGradient id="leo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef7352"/><stop offset=".55" stop-color="#e2573a"/><stop offset="1" stop-color="#b8402a"/></linearGradient></defs><line x1="2" y1="65.6" x2="118" y2="65.6" stroke="currentColor" stroke-width="1.4" opacity=".3"/>${x.id==='cerniera'?'<line x1="35" y1="2" x2="35" y2="65.6" stroke="currentColor" stroke-width="1.4" opacity=".3"/>':x.id==='sedia'?'<path d="M28 20V65.6M28 46H45M44 46V65.6M28 46L28 65.6" stroke="currentColor" stroke-width="2.2" opacity=".45" fill="none"/>':''}<g class="b">${body(A,DOWN.includes(x.p))}</g></svg></div>`};
+const LEOG='<defs><linearGradient id="leo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f27b5a"/><stop offset=".55" stop-color="#e2573a"/><stop offset="1" stop-color="#b23e29"/></linearGradient></defs>';
+const fig=(x,h,move)=>{prep();const A=POSE[x.id][0];
+ body(POSE[x.id][1],x,0,PITCH);let y0=body.top;const g=body(A,x,0,PITCH);y0=Math.max(0,Math.min(y0,body.top,x.id==='sedia'||x.id==='cerniera'?2:99));
+ return `<div class="fig"><svg style="overflow:visible" viewBox="0 ${y0.toFixed(1)} 120 ${(69-y0).toFixed(1)}" ${h?`height="${h}"`:''} width="100%" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${move?` data-a="${x.id}"`:''}>${LEOG}<g class="b">${g}</g></svg></div>`};
 // animazione via codice: interpola tra posa A e posa B (A → B → A) a ritmo di una ripetizione
-const mix=(A,B,k)=>{const r={};for(const p in A)r[p]=[+(A[p][0]+(B[p][0]-A[p][0])*k).toFixed(1),+(A[p][1]+(B[p][1]-A[p][1])*k).toFixed(1)];return r};
+const mix=(A,B,k)=>{const r={};for(const p in A)r[p]=[A[p][0]+(B[p][0]-A[p][0])*k,A[p][1]+(B[p][1]-A[p][1])*k];return r};
 let last=performance.now();
 const loop=now=>{const dt=Math.min(100,now-last);last=now;
  for(const sv of document.querySelectorAll('svg[data-a]')){
   if(!sv.getClientRects().length)continue;
-  const id=sv.dataset.a,x=E.find(e=>e.id===id),d=(id==='cento'?1:x.sec)*1000;
+  const id=sv.dataset.a,x=E.find(e=>e.id===id),d=x.sec*1000;
   if(sv.dataset.p!=='1')sv.ph=(sv.ph||0)+dt; else sv.ph=0;
   const k=(1-Math.cos(2*Math.PI*((sv.ph||0)%d)/d))/2,P=mix(POSE[id][0],POSE[id][1],k);
-  sv.querySelector('g.b').innerHTML=body(P,DOWN.includes(x.p));
+  sv.querySelector('g.b').innerHTML=body(P,x,sv._yaw||0,sv._pitch??PITCH);
  }
  requestAnimationFrame(loop)};
 requestAnimationFrame(loop);
+// trascinando una figura con il dito la si ruota; nella sessione guidata anche su e giù (vista dall'alto)
+let drag=null;
+addEventListener('pointerdown',e=>{const sv=e.target.closest&&e.target.closest('svg[data-a]');if(!sv)return;
+ drag={sv,x:e.clientX,y:e.clientY,yaw:sv._yaw||0,pitch:sv._pitch??PITCH,full:!!sv.closest('.player')};sv.classList.add('drag');try{sv.setPointerCapture(e.pointerId)}catch(_){}});
+addEventListener('pointermove',e=>{if(!drag)return;const w=Math.max(220,drag.sv.clientWidth);
+ drag.sv._yaw=drag.yaw+(e.clientX-drag.x)/w*Math.PI*1.4;
+ if(drag.full)drag.sv._pitch=Math.max(0,Math.min(1.3,drag.pitch+(e.clientY-drag.y)/w*2.2))});
+for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(drag)drag.sv.classList.remove('drag');drag=null});
+addEventListener('dblclick',e=>{const sv=e.target.closest&&e.target.closest('svg[data-a]');if(sv){sv._yaw=0;sv._pitch=PITCH}});
 // sec = secondi per ripetizione; sides = 2 se si fa per lato
 const E=[
  {id:"sedia",n:"Seduto e in piedi dalla sedia",p:"chair",wk:[3, 4],r:6,sec:8,b:"Inspira seduto, espira alzandoti, inspira scendendo piano.",s:["Seduto sul bordo di una sedia stabile appoggiata al muro, piedi a terra larghi come le anche, un po' indietro.", "Incrocia le braccia sul petto, oppure appoggia le mani sulle cosce.", "Espirando inclinati in avanti dalle anche con la schiena dritta e alzati spingendo con i talloni.", "Inspirando torna a sederti piano, senza lasciarti cadere."],e:"Curvare la schiena invece di inclinarsi dalle anche.",f:"Aiutati con le mani sulle cosce o sui braccioli.",h:"Scendi lentamente contando fino a quattro."},
@@ -386,9 +455,9 @@ function render(){
  const s=sess(),tot=s.reduce((a,x)=>a+dur(x)+restDur(x)+15,0);
  $('sEx').textContent=s.length;$('sMin').textContent=Math.round(tot/60);
  $('sessTitle').textContent=`Settimana ${wk} · ${WN[wk][0]}`;$('wkFocus').textContent=WN[wk][1];$('wkHero').textContent=`Settimana ${wk}: ${WN[wk][1]}`;
- $('list').innerHTML=s.map(x=>`<li class="row" style="--c:${PC[x.p]}">${fig(x,64)}<div><span class="tag">${PN[x.p]}</span>${x.wk[0]===wk&&wk>1?'<span class="tag new">nuovo</span>':''}<h3>${x.n}</h3><button data-ex="${x.id}">Vedi la scheda</button></div><span class="dose">${dose(x)}</span></li>`).join('');
+ $('list').innerHTML=s.map(x=>`<li class="row" style="--c:${PC[x.p]}">${fig(x,74)}<div><span class="tag">${PN[x.p]}</span>${x.wk[0]===wk&&wk>1?'<span class="tag new">nuovo</span>':''}<h3>${x.n}</h3><button data-ex="${x.id}">Vedi la scheda</button></div><span class="dose">${dose(x)}</span></li>`).join('');
  $('filt').innerHTML=[0,1,2,3,4].map(n=>`<button aria-pressed="${n===libW}" data-f="${n}">${n?'Settimana '+n:'Tutti'}</button>`).join('');
- $('lib').innerHTML=[...E].filter(x=>!libW||x.wk.includes(libW)).sort((a,b)=>a.wk[0]-b.wk[0]).map(x=>`<article class="ex" id="ex-${x.id}" style="--c:${PC[x.p]}">${fig(x,90,true)}<span class="tag">${PN[x.p]}</span><h3>${x.n}</h3><div class="meta">Settimana ${x.wk.join(', ')} · ${dose(x)}</div><details><summary>Come si fa</summary><ol>${x.s.map(t=>`<li>${t}</li>`).join('')}</ol><dl><div><dt>Respiro</dt><dd>${x.b}</dd></div><div><dt>Errore comune</dt><dd>${x.e}</dd></div><div><dt>Più facile</dt><dd>${x.f}</dd></div><div><dt>Più impegnativo</dt><dd>${x.h}</dd></div></dl></details></article>`).join('');
+ $('lib').innerHTML=[...E].filter(x=>!libW||x.wk.includes(libW)).sort((a,b)=>a.wk[0]-b.wk[0]).map(x=>`<article class="ex" id="ex-${x.id}" style="--c:${PC[x.p]}">${fig(x,150,true)}<span class="tag">${PN[x.p]}</span><h3>${x.n}</h3><div class="meta">Settimana ${x.wk.join(', ')} · ${dose(x)}</div><details><summary>Come si fa</summary><ol>${x.s.map(t=>`<li>${t}</li>`).join('')}</ol><dl><div><dt>Respiro</dt><dd>${x.b}</dd></div><div><dt>Errore comune</dt><dd>${x.e}</dd></div><div><dt>Più facile</dt><dd>${x.f}</dd></div><div><dt>Più impegnativo</dt><dd>${x.h}</dd></div></dl></details></article>`).join('');
  const log=st.get('pil_log',[]);$('sN').textContent=log.length;
  $('log').innerHTML=Array.from({length:Math.max(12,log.length)},(_,i)=>log[i]?`<div class="ok">${log[i].d}<br>sett. ${log[i].w}</div>`:`<div>${i+1}</div>`).join('');
 }
@@ -432,12 +501,12 @@ function show(){
  $('pCount').textContent=`Esercizio ${i+1} di ${S.length}`;
  $('player').dataset.ph=recov?'riposo':rest?'prep':'go';
  $('pProg').innerHTML=S.map((_,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('');
- if(shown!==i){shown=i;$('pPose').innerHTML=fig(x,200,true)}
+ if(shown!==i){shown=i;$('pPose').innerHTML=fig(x,0,true)}
  const sv=$('pPose').querySelector('svg');if(sv)sv.dataset.p=run&&!recov?'':'1';
  if(recov)$('pText').innerHTML=`<div class="k">Riposo</div><h2>Respira con calma</h2><p class="d">Fra poco: ${S[i+1].n}</p><div class="br">Resta comodo, rilassa spalle e collo. Se ti serve più tempo premi Pausa.</div>`;
  else $('pText').innerHTML=`<div class="k">${rest?'Preparati: prossimo esercizio':'Esercizio in corso'}</div><h2>${x.n}</h2><p class="d">${dose(x)}</p><ol>${x.s.map((t,j)=>`<li${cur===j+1?' class="now"':''}>${t}</li>`).join('')}</ol><div class="br${cur===x.s.length+1?' now':''}"><b>Respiro.</b> ${x.b}</div>`;
  $('pTime').textContent=mmss(left);
- $('ring').style.strokeDashoffset=289*(1-left/full);
+ $('ring').style.width=(100*(1-left/full)).toFixed(1)+'%';
  $('pPlay').innerHTML=run?'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pausa</span>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg><span>Riprendi</span>';
 }
 function load(n,withRest){i=n;rest=withRest;recov=false;left=rest?restDur(S[i]):dur(S[i]);cur=-1;if(rest){sayHook=mark;say(...spiega(S[i]))}else say(`${S[i].n}. Via.`);show()}
@@ -452,7 +521,7 @@ function tick(){
  }
  show();
 }
-function finish(){stop();{const sv=$('pPose').querySelector('svg');if(sv)sv.dataset.p='1'}addLog();say('Sessione completata. Ottimo lavoro!');$('pText').innerHTML='<div class="k">Fatto</div><h2>Sessione completata</h2><p class="d">Bevi un po\' d\'acqua e rialzati con calma, passando dal fianco.</p>';$('pProg').innerHTML=S.map(()=>'<i class="d"></i>').join('');$('player').dataset.ph='go';$('pTime').textContent='✓';$('ring').style.strokeDashoffset=0}
+function finish(){stop();{const sv=$('pPose').querySelector('svg');if(sv)sv.dataset.p='1'}addLog();say('Sessione completata. Ottimo lavoro!');$('pText').innerHTML='<div class="k">Fatto</div><h2>Sessione completata</h2><p class="d">Bevi un po\' d\'acqua e rialzati con calma, passando dal fianco.</p>';$('pProg').innerHTML=S.map(()=>'<i class="d"></i>').join('');$('player').dataset.ph='go';$('pTime').textContent='✓';$('ring').style.width='100%'}
 function stop(){run=false;clearInterval(tm);try{lock&&lock.release()}catch(e){}}
 function startT(){run=true;clearInterval(tm);tm=setInterval(tick,1000);try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{})}catch(e){}}
 $('start').onclick=()=>{S=sess();shown=-1;$('player').classList.add('on');document.body.style.overflow='hidden';load(0,true);startT();show();if(st.get('pil_mic',false)&&!micOn)micToggle()};
@@ -464,6 +533,7 @@ $('pPlay').onclick=()=>{if(!S.length)return;run?pauseAll():resumeAll()};
 $('pNext').onclick=()=>{if(i<S.length-1)load(i+1,true);else finish()};
 $('pPrev').onclick=()=>{load(Math.max(0,i-1),true)};
 $('pAgain').onclick=()=>{sayHook=mark;say(...spiega(S[i]).slice(0,-1))};
+$('pView').onclick=()=>{const sv=$('pPose').querySelector('svg');if(sv){sv._yaw=0;sv._pitch=PITCH}};
 $('pVoice').onclick=e=>{voice=!voice;e.currentTarget.setAttribute('aria-pressed',voice);e.currentTarget.querySelector('span').textContent=voice?'Voce sì':'Voce no';if(!voice){sq++;try{speechSynthesis.cancel()}catch(e){}}};
 // comandi vocali: riconoscimento di Claude (Chromium / app desktop) oppure quello del browser (Safari, Chrome)
 let mic=null,micOn=false,rec=null,handled=0,lastCmd=0;
